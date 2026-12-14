@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Архіпелаг Службових Слів — тренажер</title>
+<meta name="claude:search" content="Навчальний тренажер з української мови про службові частини мови: прийменник, сполучник, частку та вигук. Учні 11 класу мандрують мапою островів, читає теорію, виконує практичні й тестові завдання у форматі НМТ, шукає помилки й редагує, збираючи перлини, звання й нагороди. Генеральна репетиція у форматі НМТ завершується сертифікатом.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1e293b; --muted:#64748b; --bg1:#e0f2fe; --bg2:#fef3c7; --card:#ffffff;
+  --ok:#16a34a; --ok-bg:#dcfce7; --bad:#dc2626; --bad-bg:#fee2e2; --warn:#d97706; --warn-bg:#fef3c7;
+  --accent:#0ea5e9; --accent2:#0369a1; --radius:18px; --shadow:0 8px 24px rgba(15,23,42,.10);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);
+  background:linear-gradient(180deg,#bae6fd 0%,#e0f2fe 400px,#fef9e7 100%);min-height:100vh;font-size:clamp(15px,1.6vw,17px);line-height:1.55}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+a{color:var(--accent2)}
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+.hdr{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-family:'Comfortaa','Nunito',sans-serif;font-weight:700;font-size:clamp(14px,2.2vw,19px);color:#0c4a6e;text-decoration:none;flex:1 1 auto;min-width:0}
+.logo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:999px;padding:5px 11px;font-weight:800;font-size:.9em;white-space:nowrap}
+.chip.cbtn{background:#fff;color:var(--ink)}
+.chip.cbtn:hover{background:#f0f9ff}
+.pearl{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#f5f3ff 30%,#c4b5fd 75%,#8b5cf6 100%);box-shadow:0 1px 2px rgba(0,0,0,.25);display:inline-block;flex:none}
+.bump{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.25)}}
+main{max-width:1180px;margin:0 auto;padding:16px 14px 60px}
+/* ---------- home ---------- */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:stretch}
+.story{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;position:relative;overflow:hidden}
+.story h1{font-family:'Comfortaa','Nunito',sans-serif;font-size:clamp(22px,3.4vw,34px);line-height:1.2;margin:0 0 10px;color:#0c4a6e}
+.story p{margin:.5em 0}
+.story .owlrow{display:flex;gap:12px;align-items:flex-start;margin-top:12px}
+.story .owlrow svg{flex:none;width:70px;height:70px}
+.bubble{background:#f0f9ff;border:2px solid #bae6fd;border-radius:16px;padding:10px 14px;position:relative;font-weight:600}
+.rankbox{background:linear-gradient(135deg,#0c4a6e,#0369a1);color:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.rankbox h2{margin:0;font-size:1.15em;opacity:.9}
+.rankname{font-size:clamp(22px,3vw,30px);font-weight:900}
+.bar{height:12px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#fde047,#f59e0b);border-radius:99px;transition:width .6s}
+.keys{display:flex;gap:8px;flex-wrap:wrap}
+.key{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.15);display:grid;place-items:center;font-size:22px;filter:grayscale(1);opacity:.45}
+.key.on{filter:none;opacity:1;background:rgba(253,224,71,.3)}
+.mapwrap{margin:18px 0;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.mapwrap svg{display:block;width:100%;height:auto}
+.mapwrap .isl{cursor:pointer;transition:transform .25s}
+.mapwrap .isl:hover{transform:translateY(-6px)}
+.maplabel{font-family:'Nunito',sans-serif;font-weight:900;font-size:24px;paint-order:stroke;stroke:#fff;stroke-width:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
+.stcard{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;border:none;text-align:left;padding:0;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;color:inherit}
+.stcard:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,23,42,.16)}
+.stcard .ill{height:140px;display:block}
+.stcard .ill svg{width:100%;height:100%;display:block}
+.stcard .body{padding:12px 16px 16px}
+.stcard h3{margin:0;font-size:1.2em}
+.stcard .place{color:var(--muted);font-weight:700;font-size:.9em}
+.prog{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:10px}
+.prog>i{display:block;height:100%;border-radius:99px;transition:width .5s}
+.small{font-size:.86em;color:var(--muted)}
+.howto{margin-top:18px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 20px}
+.howto h2{margin:.2em 0 .5em;font-size:1.2em}
+.howto ul{margin:0;padding-left:1.2em}
+/* ---------- station ---------- */
+.stbanner{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);position:relative;color:#fff}
+.stbanner svg{display:block;width:100%;height:auto;max-height:240px}
+.stbanner .ttl{position:absolute;left:0;right:0;bottom:0;padding:16px 20px;background:linear-gradient(0deg,rgba(15,23,42,.72),rgba(15,23,42,0))}
+.stbanner h1{margin:0;font-size:clamp(22px,3.6vw,36px);line-height:1.1;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+.stbanner p{margin:4px 0 0;font-weight:700;opacity:.95;font-size:.95em}
+.back{display:inline-flex;align-items:center;gap:6px;border:none;background:#fff;border-radius:999px;padding:7px 14px;font-weight:800;box-shadow:var(--shadow);margin-bottom:12px;color:#0c4a6e}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.tab{flex:none;border:2px solid transparent;background:#fff;border-radius:999px;padding:9px 16px;font-weight:800;box-shadow:0 2px 8px rgba(15,23,42,.08);white-space:nowrap;color:var(--ink)}
+.tab.on{color:#fff}
+.tab .cnt{font-size:.8em;opacity:.8;margin-left:4px}
+.legend-line{background:#fff;border-radius:14px;padding:10px 14px;border-left:6px solid var(--c,#0ea5e9);font-weight:600;margin-bottom:12px;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+/* theory */
+.scroll{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
+.scroll>button{width:100%;display:flex;align-items:center;gap:12px;border:none;background:none;padding:14px 18px;text-align:left;font-weight:900;font-size:1.05em;color:var(--ink)}
+.scroll>button .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex:none}
+.scroll>button .chev{margin-left:auto;transition:transform .25s;font-size:1.2em;color:var(--muted)}
+.scroll.open>button .chev{transform:rotate(90deg)}
+.scroll .seen{font-size:.75em;font-weight:800;color:var(--ok);white-space:nowrap}
+.scroll .inner{display:none;padding:0 18px 18px}
+.scroll.open .inner{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(-4px)}}
+.inner p{margin:.5em 0}
+.rule{background:#f0f9ff;border-left:5px solid var(--c,#0ea5e9);border-radius:12px;padding:10px 14px;margin:10px 0}
+.tip{background:#fffbeb;border:2px dashed #fbbf24;border-radius:12px;padding:10px 14px;margin:10px 0}
+.tip::before{content:"⚠️ Зверніть увагу! ";font-weight:900;color:#b45309}
+.tbl{overflow-x:auto;margin:10px 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.95em}
+th,td{border:1px solid #e2e8f0;padding:8px 10px;vertical-align:top;text-align:left}
+th{background:var(--c,#0ea5e9);color:#fff;font-weight:800}
+tr:nth-child(even) td{background:#f8fafc}
+.wrong{color:var(--bad);text-decoration:line-through;text-decoration-thickness:2px}
+.right{color:var(--ok);font-weight:800}
+.ex{font-style:italic}
+u{text-decoration-color:var(--c,#0ea5e9);text-decoration-thickness:3px;text-underline-offset:3px}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:10px 0}
+.pair{background:#f8fafc;border-radius:12px;padding:10px 12px;border:1px solid #e2e8f0}
+.pair b{color:var(--c2,#0369a1)}
+/* ---------- quiz ---------- */
+.qcard{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;max-width:860px;margin:0 auto}
+.qtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.qnum{font-weight:900;color:var(--muted)}
+.dots{display:flex;gap:5px;flex-wrap:wrap;margin-left:auto}
+.dot{width:26px;height:26px;border-radius:50%;border:2px solid #cbd5e1;background:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;padding:0;color:var(--muted)}
+.dot.cur{border-color:var(--ink);color:var(--ink)}
+.dot.s2{background:#22c55e;border-color:#16a34a;color:#fff}
+.dot.s1{background:#fbbf24;border-color:#d97706;color:#fff}
+.dot.s0{background:#f87171;border-color:#dc2626;color:#fff}
+.qtext{font-size:1.1em;font-weight:800;margin:6px 0 14px}
+.qtext .sub{display:block;font-weight:600;font-size:.92em;color:#334155;margin-top:6px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:2px solid #e2e8f0;background:#fff;border-radius:14px;padding:10px 12px;text-align:left;transition:border-color .15s,background .15s;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--c,#0ea5e9);background:#f8fafc}
+.opt .L{flex:none;width:28px;height:28px;border-radius:50%;background:#f1f5f9;display:grid;place-items:center;font-weight:900}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok .L{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--bad);background:var(--bad-bg)}
+.opt.no .L{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.mrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border:2px solid #e2e8f0;border-radius:14px;margin-bottom:8px;background:#fff}
+.mrow .w{flex:1 1 200px;font-weight:700}
+.mrow .ch{display:flex;flex-wrap:wrap;gap:6px}
+.pill{border:2px solid #cbd5e1;background:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:.9em;color:var(--ink)}
+.pill.sel{background:var(--c,#0ea5e9);border-color:var(--c,#0ea5e9);color:#fff}
+.mrow.ok{border-color:var(--ok);background:var(--ok-bg)}
+.mrow.no{border-color:var(--bad);background:var(--bad-bg)}
+.pill:disabled{cursor:default;opacity:.95}
+select{font-family:inherit;font-size:1em;padding:8px 10px;border-radius:10px;border:2px solid #cbd5e1;background:#fff;max-width:100%}
+.mright{background:#f8fafc;border-radius:12px;padding:10px 14px;margin-bottom:10px;border:1px solid #e2e8f0}
+.sent{font-size:1.12em;line-height:2.1;background:#f8fafc;border-radius:14px;padding:12px 14px;border:1px solid #e2e8f0}
+.tok{border:none;background:#fff;border-bottom:3px dashed #94a3b8;border-radius:6px;padding:1px 6px;font-weight:700;color:var(--ink)}
+.tok.sel{background:#fde68a;border-bottom-color:#d97706}
+.tok.ok{background:var(--ok-bg);border-bottom:3px solid var(--ok)}
+.tok.no{background:var(--bad-bg);border-bottom:3px solid var(--bad)}
+.tok.miss{background:#fecaca;border-bottom:3px solid var(--bad);animation:pulse 1s 2}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.wrongbox{font-size:1.15em;font-weight:800;background:#fff1f2;border:2px dashed #fda4af;border-radius:14px;padding:10px 14px;margin-bottom:10px;color:#9f1239}
+.inp{width:100%;font-family:inherit;font-size:1.08em;padding:12px 14px;border-radius:14px;border:2px solid #cbd5e1;outline:none}
+.inp:focus{border-color:var(--c,#0ea5e9)}
+.inp.ok{border-color:var(--ok);background:var(--ok-bg)}
+.inp.no{border-color:var(--bad);background:var(--bad-bg)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{border:none;border-radius:14px;padding:11px 18px;font-weight:900;color:#fff;background:var(--c,#0ea5e9);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid #e2e8f0;box-shadow:none}
+.btn.hint{background:#fef3c7;color:#92400e;box-shadow:0 3px 0 #fcd34d}
+.btn:disabled{opacity:.5;cursor:default}
+.fb{margin-top:14px;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;animation:fade .3s}
+.fb svg{flex:none;width:54px;height:54px}
+.fb.ok{background:var(--ok-bg);border:2px solid #86efac}
+.fb.bad{background:var(--bad-bg);border:2px solid #fca5a5}
+.fb.hintfb{background:var(--warn-bg);border:2px solid #fcd34d}
+.fb b.h{display:block;margin-bottom:2px}
+.reward{font-weight:900;color:#7c3aed;white-space:nowrap}
+.done{text-align:center;padding:10px}
+.done .big{font-size:3em}
+/* awards */
+.awgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.aw{background:#fff;border-radius:16px;padding:14px;box-shadow:var(--shadow);text-align:center;opacity:.5;filter:grayscale(1)}
+.aw.on{opacity:1;filter:none;border:2px solid #fde047}
+.aw .e{font-size:40px}
+.aw b{display:block}
+.panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;margin-bottom:14px}
+.panel h2{margin-top:0}
+.ranks{display:grid;gap:6px}
+.rk{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:#f8fafc}
+.rk.on{background:#ecfeff;border:2px solid #67e8f9;font-weight:800}
+/* battle */
+.chaos{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,#312e81,#6d28d9);color:#fff;border-radius:var(--radius);padding:14px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.chaos svg{width:84px;height:84px;flex:none}
+.chaos .hp{flex:1 1 200px}
+.chaos .bar>i{background:linear-gradient(90deg,#f43f5e,#fb7185)}
+.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-8px) rotate(-4deg)}40%{transform:translateX(8px) rotate(4deg)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.diploma{background:#fffdf5;border:10px double #d4a017;border-radius:20px;padding:26px 22px;text-align:center;max-width:760px;margin:16px auto;box-shadow:var(--shadow)}
+.diploma h2{font-family:'Comfortaa','Nunito',sans-serif;color:#92400e;font-size:clamp(22px,4vw,34px);margin:.2em 0}
+.diploma .nm{font-size:clamp(22px,4vw,32px);font-weight:900;color:#0c4a6e;border-bottom:2px solid #d4a017;display:inline-block;padding:0 20px;min-width:200px}
+/* toast */
+#toasts{position:fixed;right:14px;bottom:14px;z-index:60;display:flex;flex-direction:column;gap:8px;max-width:min(360px,calc(100vw - 28px))}
+.toast{background:#0f172a;color:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:tin .4s}
+.toast .e{font-size:30px}
+@keyframes tin{from{transform:translateY(20px);opacity:0}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:55}
+footer{text-align:center;color:var(--muted);font-size:.85em;padding:10px 14px 30px}
+.danger{background:#fff;border:2px solid #fecaca;color:#b91c1c}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr}
+  .stbanner svg{max-height:170px}
+  .qcard{padding:14px}
+  .dots{margin-left:0;width:100%}
+  .maplabel{font-size:30px}
+}
+@media (max-width:480px){
+  .logo svg{width:30px;height:30px}
+  .chip{padding:4px 9px;font-size:.82em}
+  .chip .lbl{display:none}
+  .story{padding:16px}
+  .opt{padding:9px 10px}
+  .btn{padding:10px 14px;flex:1 1 auto}
+  .stbanner .ttl{padding:10px 14px}
+}
+@media print{
+  header,footer,.back,.tabs,#toasts,.noprint{display:none!important}
+  body{background:#fff}
+  .diploma{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr">
+    <a class="logo" href="#home" aria-label="На головну">
+      <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0ea5e9"/><path d="M32 12v34M22 22h20M14 36c2 10 10 16 18 16s16-6 18-16" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="32" cy="12" r="5" fill="none" stroke="#fff" stroke-width="4"/></svg>
+      <span>Архіпелаг Службових Слів</span>
+    </a>
+    <div class="chips">
+      <span class="chip" id="chipPearls" title="Перлини"><i class="pearl"></i><b id="pearls">0</b><span class="lbl">перлин</span></span>
+      <button class="chip cbtn" id="chipRank" onclick="go('#awards')" title="Статус і нагороди">⚓ <span id="rankName">Стажер</span></button>
+      <button class="chip cbtn" onclick="go('#awards')" title="Нагороди">🏅 <b id="awCount">0</b></button>
+    </div>
+  </div>
+</header>
+<main id="app"></main>
+<footer>Тренажер «Службові частини мови. Вигук» · завдання створено на основі презентації вчителя та у форматі тестів ЗНО/НМТ (zno.osvita.ua)</footer>
+<div id="toasts" aria-live="polite"></div>
+<canvas id="confetti"></canvas>
+
+<script>
+/* =====================================================================
+   ІЛЮСТРАЦІЇ (SVG)
+   ===================================================================== */
+function owl(size){size=size||70;return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true">
+<ellipse cx="50" cy="92" rx="26" ry="5" fill="rgba(0,0,0,.12)"/>
+<path d="M22 40 Q18 14 30 18 L38 28 Q50 24 62 28 L70 18 Q82 14 78 40 Q86 80 50 90 Q14 80 22 40Z" fill="#a16207"/>
+<path d="M30 52 Q50 44 70 52 Q72 80 50 86 Q28 80 30 52Z" fill="#fde68a"/>
+<path d="M36 60 q4 4 8 0 M48 66 q4 4 8 0 M40 74 q4 4 8 0 M56 58 q4 4 8 0" stroke="#d97706" stroke-width="2" fill="none"/>
+<circle cx="38" cy="40" r="12" fill="#fff"/><circle cx="62" cy="40" r="12" fill="#fff"/>
+<circle cx="39" cy="41" r="6" fill="#1e293b"/><circle cx="61" cy="41" r="6" fill="#1e293b"/>
+<circle cx="41" cy="39" r="2" fill="#fff"/><circle cx="63" cy="39" r="2" fill="#fff"/>
+<path d="M46 48 L50 56 L54 48Z" fill="#f97316"/>
+<rect x="24" y="12" width="52" height="7" rx="2" fill="#1e3a8a"/><path d="M34 12 L50 2 L66 12Z" fill="#1e3a8a"/><circle cx="50" cy="3" r="3" fill="#fde047"/>
+<path d="M18 56 Q8 66 18 76" stroke="#a16207" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M82 56 Q92 66 82 76" stroke="#a16207" stroke-width="7" fill="none" stroke-linecap="round"/>
+</svg>`}
+function chaosSVG(){return `<svg viewBox="0 0 100 100" aria-hidden="true">
+<path d="M26 62 a16 16 0 0 1 4 -31 a22 22 0 0 1 41 6 a14 14 0 0 1 3 28Z" fill="#c4b5fd"/>
+<path d="M30 58 a12 12 0 0 1 4 -22 a17 17 0 0 1 32 5 a10 10 0 0 1 3 20Z" fill="#8b5cf6" opacity=".6"/>
+<path d="M52 60 L42 78 L52 78 L46 94 L64 72 L54 72 L60 60Z" fill="#fde047"/>
+<path d="M28 70 l-4 10 M36 72 l-4 10 M70 70 l-4 10" stroke="#a5b4fc" stroke-width="3" stroke-linecap="round"/>
+</svg>`}
+function seaDefs(id,c1,c2){return `<defs>
+<linearGradient id="sky${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="#e0f2fe"/></linearGradient>
+<linearGradient id="sea${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="${c2}"/></linearGradient>
+<radialGradient id="sun${id}"><stop offset="0" stop-color="#fef08a"/><stop offset="1" stop-color="#fbbf24"/></radialGradient></defs>`}
+function waves(y,col){let s='';for(let i=0;i<3;i++){s+=`<path d="M0 ${y+i*18} q25 -8 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" stroke="${col}" stroke-width="3" fill="none" opacity="${.5-i*.12}"/>`}return s}
+function islandBase(cx,cy,w){return `<ellipse cx="${cx}" cy="${cy+6}" rx="${w*1.08}" ry="${w*.22}" fill="#7dd3fc" opacity=".7"/>
+<ellipse cx="${cx}" cy="${cy}" rx="${w}" ry="${w*.2}" fill="#fcd34d"/>
+<path d="M${cx-w*.8} ${cy-2} Q${cx-w*.4} ${cy-w*.55} ${cx} ${cy-w*.5} Q${cx+w*.45} ${cy-w*.6} ${cx+w*.8} ${cy-2}Z" fill="#4ade80"/>
+<path d="M${cx-w*.5} ${cy-4} Q${cx-w*.2} ${cy-w*.35} ${cx+w*.1} ${cy-w*.3} Q${cx+w*.35} ${cy-w*.3} ${cx+w*.5} ${cy-4}Z" fill="#22c55e"/>`}
+function palm(x,y,s){s=s||1;return `<g transform="translate(${x},${y}) scale(${s})"><path d="M0 0 Q4 -30 0 -60" stroke="#92400e" stroke-width="6" fill="none"/>
+<path d="M0 -60 q-26 -6 -36 10 q20 -14 36 -10 q-14 -22 -34 -20 q22 2 34 20 q10 -24 32 -22 q-22 6 -32 22 q26 -10 38 6 q-22 -12 -38 -6Z" fill="#16a34a"/></g>`}
+function shipSVG(x,y,s){return `<g transform="translate(${x},${y}) scale(${s||1})">
+<path d="M-60 0 L60 0 L44 26 L-44 26Z" fill="#b45309"/><path d="M-60 0 L60 0 L56 7 L-56 7Z" fill="#92400e"/>
+<circle cx="-24" cy="14" r="4" fill="#fde68a"/><circle cx="0" cy="14" r="4" fill="#fde68a"/><circle cx="24" cy="14" r="4" fill="#fde68a"/>
+<rect x="-3" y="-90" width="6" height="90" fill="#78350f"/>
+<path d="M4 -84 Q46 -60 4 -16Z" fill="#fff"/><path d="M-4 -78 Q-40 -56 -4 -20Z" fill="#f1f5f9"/>
+<path d="M3 -90 L30 -98 L3 -104Z" fill="#ef4444"/>
+<text x="10" y="-44" font-size="16" font-weight="900" fill="#0369a1">Аа</text></g>`}
+
+/* сцени для станцій */
+const SCENES={
+prep:(id)=>`<svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Острів Мостів">${seaDefs(id,'#7dd3fc','#0369a1')}
+<rect width="800" height="260" fill="url(#sky${id})"/><circle cx="690" cy="60" r="34" fill="url(#sun${id})"/>
+<rect y="170" width="800" height="90" fill="url(#sea${id})"/>${waves(190,'#e0f2fe')}
+${islandBase(190,180,150)}${islandBase(610,180,150)}
+${palm(120,168,.9)}${palm(680,168,.9)}
+<path d="M290 150 Q400 60 510 150" stroke="#92400e" stroke-width="12" fill="none"/>
+<path d="M290 150 Q400 90 510 150" stroke="#b45309" stroke-width="8" fill="none"/>
+${[0,1,2,3,4,5,6,7,8].map(i=>{const x=310+i*22.5;const t=(x-290)/220;const y=150-4*60*t*(1-t)*.98;return `<line x1="${x}" y1="${y-2}" x2="${x}" y2="${150-4*60*t*(1-t)*.98-38+ (1-Math.abs(.5-t)*2)*0}" stroke="#78350f" stroke-width="4"/>`}).join('')}
+<path d="M290 112 Q400 30 510 112" stroke="#78350f" stroke-width="4" fill="none"/>
+${[['біля',316,104],['через',374,80],['до',434,78],['з-під',490,104]].map(a=>`<g><rect x="${a[1]-28}" y="${a[2]-18}" width="56" height="26" rx="8" fill="#fff" stroke="#0ea5e9" stroke-width="3"/><text x="${a[1]}" y="${a[2]}" font-size="15" font-weight="900" text-anchor="middle" fill="#0369a1">${a[0]}</text></g>`).join('')}
+<text x="150" y="150" font-size="22" font-weight="900" fill="#14532d">хата</text><text x="590" y="150" font-size="22" font-weight="900" fill="#14532d">ліс</text>
+</svg>`,
+conj:(id)=>`<svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Острів Ланцюгів">${seaDefs(id,'#fdba74','#c2410c')}
+<rect width="800" height="260" fill="url(#sky${id})"/><circle cx="110" cy="58" r="32" fill="url(#sun${id})"/>
+<rect y="170" width="800" height="90" fill="url(#sea${id})"/>${waves(190,'#ffedd5')}
+${islandBase(400,182,300)}
+${palm(160,170,.8)}${palm(650,170,.8)}
+<g transform="translate(250,90)">${[0,1,2,3,4,5,6].map(i=>`<ellipse cx="${i*50}" cy="${i%2?8:0}" rx="30" ry="18" fill="none" stroke="${i%2?'#9a3412':'#ea580c'}" stroke-width="9"/>`).join('')}</g>
+${[['і',250],['але',350],['бо',450],['щоб',550]].map(a=>`<g><circle cx="${a[1]}" cy="50" r="24" fill="#fff" stroke="#ea580c" stroke-width="4"/><text x="${a[1]}" y="57" font-size="17" font-weight="900" text-anchor="middle" fill="#9a3412">${a[0]}</text></g>`).join('')}
+<path d="M690 150 l0 -60 m-18 18 l18 -18 l18 18 m-36 34 q18 20 36 0" stroke="#78350f" stroke-width="6" fill="none" stroke-linecap="round"/>
+</svg>`,
+part:(id)=>`<svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Долина Самоцвітів">${seaDefs(id,'#c4b5fd','#6d28d9')}
+<rect width="800" height="260" fill="url(#sky${id})"/>
+${[[90,40],[200,24],[540,30],[720,50],[640,18]].map(p=>`<path d="M${p[0]} ${p[1]-8} l3 8 l8 0 l-6 5 l2 8 l-7 -5 l-7 5 l2 -8 l-6 -5 l8 0Z" fill="#fef9c3"/>`).join('')}
+<rect y="175" width="800" height="85" fill="url(#sea${id})"/>${waves(195,'#ede9fe')}
+<path d="M80 180 L200 70 L280 130 L380 40 L480 130 L560 80 L720 180Z" fill="#7c3aed" opacity=".85"/>
+<path d="M200 70 L230 98 L190 110Z M380 40 L410 70 L360 80Z M560 80 L590 105 L550 110Z" fill="#fff" opacity=".7"/>
+${islandBase(400,186,330)}
+${[[200,150,'#f43f5e'],[270,160,'#0ea5e9'],[340,145,'#22c55e'],[460,148,'#f59e0b'],[530,158,'#ec4899'],[600,150,'#06b6d4']].map(g=>`<g transform="translate(${g[0]},${g[1]})"><path d="M0 -40 L16 -14 L10 10 L-10 10 L-16 -14Z" fill="${g[2]}"/><path d="M0 -40 L6 -14 L0 10 L-10 10 L-16 -14Z" fill="#fff" opacity=".35"/></g>`).join('')}
+${[['ж',270,105],['бо',340,95],['хай',460,100],['-таки',540,110]].map(a=>`<text x="${a[1]}" y="${a[2]}" font-size="18" font-weight="900" text-anchor="middle" fill="#fff" stroke="#4c1d95" stroke-width="4" paint-order="stroke">${a[0]}</text>`).join('')}
+</svg>`,
+interj:(id)=>`<svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Вулкан Емоцій">${seaDefs(id,'#fda4af','#be123c')}
+<rect width="800" height="260" fill="url(#sky${id})"/>
+<rect y="178" width="800" height="82" fill="url(#sea${id})"/>${waves(196,'#ffe4e6')}
+${islandBase(400,188,320)}
+<path d="M250 185 L360 60 L440 60 L550 185Z" fill="#78350f"/><path d="M360 60 L440 60 L420 80 L380 80Z" fill="#f97316"/>
+<path d="M370 66 Q380 110 365 150 M400 66 Q410 120 395 170 M430 66 Q425 100 440 140" stroke="#f97316" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M370 66 Q380 110 365 150 M400 66 Q410 120 395 170 M430 66 Q425 100 440 140" stroke="#fde047" stroke-width="4" fill="none" stroke-linecap="round"/>
+${[['Ой!',290,40,'#f43f5e'],['Ура!',400,22,'#f59e0b'],['Ах!',510,44,'#a855f7'],['Гей!',220,90,'#0ea5e9'],['Ку-ку!',590,92,'#22c55e']].map(a=>`<g><ellipse cx="${a[1]}" cy="${a[2]}" rx="44" ry="20" fill="#fff" stroke="${a[3]}" stroke-width="4"/><text x="${a[1]}" y="${a[2]+7}" font-size="19" font-weight="900" text-anchor="middle" fill="${a[3]}">${a[0]}</text></g>`).join('')}
+${palm(160,176,.7)}${palm(660,176,.7)}
+</svg>`,
+gen:(id)=>`<svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Маяк Узагальнення">
+<defs><linearGradient id="ngt${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1b4b"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
+<linearGradient id="beam${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fde047" stop-opacity=".85"/><stop offset="1" stop-color="#fde047" stop-opacity="0"/></linearGradient></defs>
+<rect width="800" height="260" fill="url(#ngt${id})"/>
+${Array.from({length:26},(_,i)=>`<circle cx="${(i*137)%800}" cy="${(i*53)%140}" r="${i%3?1.5:2.5}" fill="#fff" opacity=".8"/>`).join('')}
+<path d="M420 62 L800 0 L800 140Z" fill="url(#beam${id})"/><path d="M380 62 L0 10 L0 120Z" fill="url(#beam${id})" transform="scale(1,1)" opacity=".6"/>
+<rect y="180" width="800" height="80" fill="#1d4ed8"/>${waves(198,'#93c5fd')}
+${islandBase(400,188,180)}
+<path d="M376 180 L388 70 L412 70 L424 180Z" fill="#fff"/>
+<path d="M379 150 L421 150 L423 166 L377 166Z M383 110 L417 110 L419 126 L381 126Z" fill="#ef4444"/>
+<rect x="382" y="50" width="36" height="22" rx="4" fill="#fde047"/><path d="M378 50 L400 30 L422 50Z" fill="#ef4444"/>
+${[['🔑',300],['🔑',340],['🔑',460],['🔑',500]].map(a=>`<text x="${a[1]}" y="172" font-size="22" text-anchor="middle">${a[0]}</text>`).join('')}
+</svg>`
+};
+function mapSVG(){
+ const pos={prep:[170,250],conj:[430,170],part:[700,250],interj:[300,470],gen:[690,470]};
+ let isl='';
+ STATIONS.forEach(st=>{const [x,y]=pos[st.id];const done=stationDone(st.id);
+  let deco='';
+  if(st.id==='prep')deco=`<path d="M${x-60} ${y-28} Q${x} ${y-90} ${x+60} ${y-28}" stroke="#92400e" stroke-width="9" fill="none"/><path d="M${x-60} ${y-50} Q${x} ${y-110} ${x+60} ${y-50}" stroke="#78350f" stroke-width="3" fill="none"/>`;
+  if(st.id==='conj')deco=[0,1,2,3].map(i=>`<ellipse cx="${x-54+i*36}" cy="${y-50+(i%2)*6}" rx="20" ry="12" fill="none" stroke="${i%2?'#9a3412':'#ea580c'}" stroke-width="7"/>`).join('');
+  if(st.id==='part')deco=[[-40,'#f43f5e'],[0,'#0ea5e9'],[40,'#22c55e']].map(g=>`<path transform="translate(${x+g[0]},${y-30})" d="M0 -40 L14 -14 L9 8 L-9 8 L-14 -14Z" fill="${g[1]}"/>`).join('');
+  if(st.id==='interj')deco=`<path d="M${x-70} ${y-12} L${x-20} ${y-100} L${x+20} ${y-100} L${x+70} ${y-12}Z" fill="#78350f"/><path d="M${x-20} ${y-100} L${x+20} ${y-100} L${x+10} ${y-86} L${x-10} ${y-86}Z" fill="#f97316"/><circle cx="${x-10}" cy="${y-122}" r="12" fill="#fda4af" opacity=".8"/><circle cx="${x+14}" cy="${y-140}" r="9" fill="#fdba74" opacity=".8"/>`;
+  if(st.id==='gen')deco=`<path d="M${x-16} ${y-12} L${x-10} ${y-110} L${x+10} ${y-110} L${x+16} ${y-12}Z" fill="#fff" stroke="#cbd5e1"/><path d="M${x-14} ${y-40} L${x+14} ${y-40} L${x+15} ${y-28} L${x-15} ${y-28}Z M${x-12} ${y-80} L${x+12} ${y-80} L${x+13} ${y-68} L${x-13} ${y-68}Z" fill="#ef4444"/><rect x="${x-14}" y="${y-128}" width="28" height="18" rx="3" fill="${allKeys()?'#fde047':'#94a3b8'}"/><path d="M${x-18} ${y-128} L${x} ${y-144} L${x+18} ${y-128}Z" fill="#ef4444"/>${allKeys()?`<path d="M${x+14} ${y-120} L${x+150} ${y-170} L${x+150} ${y-80}Z" fill="#fde047" opacity=".45"/>`:''}`;
+  isl+=`<g class="isl" onclick="go('#st/${st.id}/theory')" role="button" tabindex="0" aria-label="${st.name}">
+   ${islandBase(x,y,110)}${deco}
+   <text class="maplabel" x="${x}" y="${y+54}" text-anchor="middle" fill="${st.c2}">${st.emoji} ${st.name}</text>
+   ${done?`<text x="${x+92}" y="${y-30}" font-size="34">🔑</text>`:''}</g>`;
+ });
+ return `<svg viewBox="0 0 1000 600" role="img" aria-label="Мапа архіпелагу">
+ <defs><linearGradient id="mapsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#0284c7"/></linearGradient></defs>
+ <rect width="1000" height="600" fill="url(#mapsea)"/>
+ ${[60,150,330,420,540].map(y=>`<path d="M0 ${y} q25 -8 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" stroke="#e0f2fe" stroke-width="2" fill="none" opacity=".35"/>`).join('')}
+ <path d="M70 120 C150 160 160 220 170 250 S330 170 430 170 S640 200 700 250 S420 420 300 470 S600 500 690 470" stroke="#fff" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round" fill="none" opacity=".9"/>
+ ${isl}
+ ${shipSVG(80,110,.75)}
+ <g transform="translate(905,90)"><circle r="56" fill="#fff" opacity=".9"/><path d="M0 -46 L10 0 L0 46 L-10 0Z" fill="#ef4444"/><path d="M0 46 L10 0 L-10 0Z" fill="#334155"/><text y="-28" x="0" text-anchor="middle" font-size="14" font-weight="900" dy="-22" fill="#0f172a">Пн</text></g>
+ </svg>`;
+}
+
+/* =====================================================================
+   ДАНІ: ТЕОРІЯ І ЗАВДАННЯ
+   ===================================================================== */
+const STATIONS=[
+{id:'prep',name:'Прийменник',place:'Острів Мостів',emoji:'🌉',c:'#0ea5e9',c2:'#0369a1',
+ badge:{e:'🌉',n:'Майстер мостів'},
+ legend:'Острів Мостів. Прийменник — міст між словами: без нього маємо «стояти джерела», з хибним — «лекція по історії». Саме тут Ентропія залишила найбільше слідів: кальки з «по», «завдяки» замість «через», «згідно закону». Завдання — відновити нормативні зв\'язки.',
+ theory:[
+ {i:'🧭',t:'Що таке прийменник',h:`<p><b>Прийменник</b> — службова частина мови, що виражає залежність іменника, числівника, займенника від інших слів у словосполученні та реченні: <span class="ex">стояти <u>біля</u> джерела, іти <u>назустріч</u> йому</span>.</p>
+<div class="rule">Прийменник <b>не має лексичного значення</b>, <b>не змінюється</b> і <b>не є членом речення</b>. Але разом з іменником входить до складу члена речення: <span class="ex">Ми гуляли <u>(у парку)</u></span> — обставина.</div>
+<p>Прийменники разом з іншими словами вказують на:</p>
+<div class="tbl"><table><tr><th>Відношення</th><th>Приклади</th></tr>
+<tr><td>місце</td><td class="ex">бігати <u>навколо</u> вогнища, сидіти <u>під</u> деревом</td></tr>
+<tr><td>час</td><td class="ex">прокидатися <u>після</u> обіду, <u>протягом</u> дня</td></tr>
+<tr><td>напрямок</td><td class="ex">поспішати <u>до</u> неї, піти <u>у</u> ліс</td></tr>
+<tr><td>причину</td><td class="ex">запізнюватися <u>через</u> негоду, <u>внаслідок</u> аварії</td></tr>
+<tr><td>мету</td><td class="ex">працювати <u>задля</u> миру, книжка <u>для</u> читання</td></tr>
+<tr><td>об'єкт</td><td class="ex">думати <u>про</u> маму, тужити <u>за</u> домом</td></tr></table></div>`},
+ {i:'🧱',t:'Походження і будова',h:`<div class="tbl"><table><tr><th>За походженням</th><th>Приклади</th></tr>
+<tr><td><b>Непохідні</b> — походження визначити складно</td><td class="ex">в, у, на, з, до, від, по, при, над, під, за, без, для, через, про, між, проти, серед</td></tr>
+<tr><td><b>Похідні</b> — утворилися складанням кількох прийменників або переходом слів з інших частин мови</td><td class="ex">із-під, з-за, понад, навколо, довкола, близько, завдяки, протягом, згідно з, відповідно до</td></tr></table></div>
+<div class="tbl"><table><tr><th>За будовою</th><th>Приклади</th></tr>
+<tr><td><b>Прості</b> — одна частина</td><td class="ex">у, на, під, до, біля, через</td></tr>
+<tr><td><b>Складні</b> — кілька частин, пишуться разом або через дефіс</td><td class="ex">понад, поміж, задля, з-під, із-за, з-поміж</td></tr>
+<tr><td><b>Складені</b> — з кількох слів, пишуться окремо</td><td class="ex">згідно з, відповідно до, незважаючи на, у зв'язку з, під час, на відміну від</td></tr></table></div>`},
+ {i:'✍️',t:'Правопис прийменників',h:`<div class="pairs">
+<div class="pair"><b>РАЗОМ</b> — складні прийменники:<br><span class="ex">понад, поза, поміж, посеред, попід, задля, навпроти, наперекір, навколо, навкруги, вздовж, внаслідок, упродовж, попри, щодо, замість, назустріч, напередодні</span></div>
+<div class="pair"><b>ЧЕРЕЗ ДЕФІС</b> — складні з початковим <b>з-/із-</b>:<br><span class="ex">з-за, із-за, з-під, із-під, з-понад, з-поміж, з-посеред, з-над, з-перед</span></div>
+<div class="pair"><b>ОКРЕМО</b> — складені:<br><span class="ex">під час, у результаті, згідно з, відповідно до, незважаючи на, у зв'язку з, залежно від, на відміну від</span></div></div>
+<div class="rule">Лайфгак: бачиш на початку <b>з-</b> або <b>із-</b> + ще один прийменник → став <b>дефіс</b>: <span class="ex">з-понад, із-під</span>.</div>
+<div class="tip"><span class="ex">внаслідок, упродовж</span> — разом, а <span class="ex">у результаті, під час</span> — окремо.</div>`},
+ {i:'🔤',t:'У чи В? З, ІЗ чи ЗІ?',h:`<div class="tbl"><table><tr><th>Пишемо</th><th>Коли</th><th>Приклади</th></tr>
+<tr><td><b>у</b></td><td>між приголосними; на початку речення перед приголосним; перед <b>в, ф, льв, св, тв, хв</b>; після паузи</td><td class="ex">брат у школі; У Києві тепло; у вересні, у Франції, у Львові, у світі, у творі</td></tr>
+<tr><td><b>в</b></td><td>між голосними; на початку речення перед голосним; після голосного перед приголосним (крім в, ф та збігів)</td><td class="ex">була в Ірини; В Одесі море; пішла в театр, гуляли в саду</td></tr>
+<tr><td><b>з</b></td><td>між голосними; на початку перед голосним</td><td class="ex">Ольга з Андрієм; поверталася з Одеси</td></tr>
+<tr><td><b>із</b></td><td>між приголосними, особливо перед <b>з, с, ц, ч, ш, щ</b></td><td class="ex">брат із сестрою; вийшов із цеху</td></tr>
+<tr><td><b>зі</b></td><td>перед <b>з, с, ш, щ</b> + приголосний; у сполуці <b>зі мною</b></td><td class="ex">зі школи, зі зброєю, зі сміхом, зі мною</td></tr></table></div>
+<div class="tip">Перед <b>в</b> і <b>ф</b> завжди <b>у</b>: <span class="ex">поїхати у відрядження, була у Франції</span>.</div>`},
+ {i:'🚫',t:'Прийменник ПО: де можна, а де ні',h:`<p>В українській мові <b>по</b> вживаємо, коли виражаємо відношення:</p>
+<ul><li><b>часові:</b> <span class="ex">по обіді, відпустка по 15 березня, приїду по святах</span></li>
+<li><b>об'єктні:</b> <span class="ex">погладив по голівці, по коліна у воді</span></li>
+<li><b>мети:</b> <span class="ex">пішов по воду, пішла по гриби (і за грибами)</span></li>
+<li><b>кількісні:</b> <span class="ex">по 25 осіб у групі</span></li>
+<li><b>спорідненості:</b> <span class="ex">брат по матері, друг по університету</span></li>
+<li><b>просторові:</b> <span class="ex">по садочку ходжу, вишивати по шовку</span></li></ul>
+<div class="tbl"><table><tr><th>❌ Неправильно</th><th>✅ Правильно</th></tr>
+<tr><td class="wrong">зошит по географії</td><td class="right">зошит з географії</td></tr>
+<tr><td class="wrong">чемпіонат по гімнастиці</td><td class="right">чемпіонат з гімнастики</td></tr>
+<tr><td class="wrong">проживати по адресі</td><td class="right">проживати за адресою</td></tr>
+<tr><td class="wrong">їхати по виклику</td><td class="right">їхати за викликом</td></tr>
+<tr><td class="wrong">виконувати по зразку</td><td class="right">виконувати за зразком</td></tr>
+<tr><td class="wrong">великий по обсягу</td><td class="right">великий за обсягом</td></tr>
+<tr><td class="wrong">по останній моді</td><td class="right">за останньою модою</td></tr>
+<tr><td class="wrong">зайти по неуважності</td><td class="right">зайти через неуважність</td></tr>
+<tr><td class="wrong">автобус по замовленню</td><td class="right">автобус на замовлення</td></tr></table></div>`},
+ {i:'🪤',t:'Інші пастки культури мовлення',h:`<div class="tbl"><table><tr><th>❌ Неправильно</th><th>✅ Правильно</th><th>Чому</th></tr>
+<tr><td class="wrong">згідно закону</td><td class="right">згідно з законом</td><td>згідно з + орудний відмінок</td></tr>
+<tr><td class="wrong">відповідно інструкції</td><td class="right">відповідно до інструкції</td><td>відповідно до + родовий</td></tr>
+<tr><td class="wrong">завдяки бурі</td><td class="right">через бурю</td><td><b>завдяки</b> — лише про позитивну причину</td></tr>
+<tr><td class="wrong">не дивлячись на дощ</td><td class="right">незважаючи на дощ / попри дощ</td><td>«не дивлячись» = не дивитися очима</td></tr>
+<tr><td class="wrong">на протязі місяця</td><td class="right">протягом / упродовж місяця</td><td>протяг — це вітер 🙂</td></tr>
+<tr><td class="wrong">із-за хвороби</td><td class="right">через хворобу</td><td>із-за — про місце: вийшов із-за рогу</td></tr>
+<tr><td class="wrong">хворіти грипом</td><td class="right">хворіти на грип</td><td>хворіти на + знахідний</td></tr>
+<tr><td class="wrong">хвилюватися про брата</td><td class="right">хвилюватися за брата</td><td>хвилюватися за когось</td></tr>
+<tr><td class="wrong">при вашій допомозі</td><td class="right">з вашою допомогою</td><td>при — «у присутності»</td></tr></table></div>
+<div class="rule">Правильні сполуки, які часто плутають: <span class="ex">тричі на місяць, на знак дружби, близько п'ятої години, ласий до меду, зустрітися по обіді, працювати в галузі біотехнологій.</span></div>`},
+ {i:'🔍',t:'Прийменник чи прислівник?',h:`<div class="rule">Прийменник стоїть <b>перед іменником або займенником</b> і без нього не вживається. Прислівник — <b>самостійний</b>, відповідає на питання <b>де? куди? як?</b> і є обставиною.</div>
+<div class="tbl"><table><tr><th>Прийменник</th><th>Прислівник</th></tr>
+<tr><td class="ex"><u>Навколо</u> хати росли мальви.</td><td class="ex">Діти бігали <u>навколо</u> (де?).</td></tr>
+<tr><td class="ex"><u>Близько</u> п'ятої години.</td><td class="ex">Магазин зовсім <u>близько</u>.</td></tr>
+<tr><td class="ex"><u>Обабіч</u> шляху цвіли маки.</td><td class="ex">Поля розстилалися <u>обабіч</u>.</td></tr></table></div>`}
+ ],
+ practice:[
+ {t:'multi',q:'Як пишемо прийменник? (з презентації)',opts:['разом','через дефіс','окремо'],it:[['з/понад',1],['на/зустріч',0],['по/під',0],['з/по/серед',1],['на/в/проти',0],['по/за',0],['з/за',1],['під/час',2]],h:'Складні прийменники з початковим з- / із- пишемо через дефіс, складені (два окремі слова) — окремо, решту складних — разом.',e:'з-понад, назустріч, попід, з-посеред, навпроти, поза, з-за, під час.'},
+ {t:'multi',q:'Як пишемо прийменник? (продовження)',opts:['разом','через дефіс','окремо'],it:[['за/для',0],['на/перекір',0],['із/під',1],['на/в/круги',0],['в/з/довж',0],['у/результаті',2],['в/наслідок',0],['у/продовж',0]],h:'Згадай: «внаслідок» і «упродовж» — разом, а «у результаті» — окремо, бо «результат» зберігає значення іменника.',e:'задля, наперекір, із-під, навкруги, вздовж, у результаті, внаслідок, упродовж.'},
+ {t:'multi',q:'У чи В? Обери прийменник.',opts:['у','в'],it:[['гуляли … саду',1],['написано … творі',0],['живе … Львові',0],['Ірина … Одесі',1],['приїхав … вересні',0],['була … Києві',1],['… Україні багато річок (початок речення)',1],['успіх … бізнесі',0]],h:'Перед тв, льв, в — завжди «у». Між голосними і після голосного перед приголосним — «в». На початку речення перед голосним — «в».',e:'гуляли в саду; написано у творі (перед тв); живе у Львові (перед льв); Ірина в Одесі (між голосними); приїхав у вересні (перед в); була в Києві; В Україні; успіх у бізнесі (між приголосними).'},
+ {t:'multi',q:'З, ІЗ чи ЗІ?',opts:['з','із','зі'],it:[['розмовляв … сестрою',1],['вийшла … школи',2],['ходив … мною',2],['поверталася … Одеси',0],['Ольга … Андрієм',0],['солдат … зброєю',2],['брат … Сашком',1]],h:'«Зі» — перед з, с, ш + приголосний і в сполуці «зі мною». «Із» — між приголосними перед с, з, ш, ц, ч. «З» — між голосними.',e:'розмовляв із сестрою; вийшла зі школи; зі мною; поверталася з Одеси; Ольга з Андрієм; солдат зі зброєю; брат із Сашком.'},
+ {t:'match',q:'Утворіть граматично правильні словосполучення (з презентації).',l:['згідно','відповідно','керуючись','усупереч'],r:['наказам','наказами','наказів','до наказів','з наказами'],a:[4,3,1,0],h:'«Згідно» вимагає «з» + орудний, «відповідно» — «до» + родовий; «керуючись» (чим?) — орудний без прийменника; «всупереч» (чому?) — давальний.',e:'1 — Д (згідно з наказами), 2 — Г (відповідно до наказів), 3 — Б (керуючись наказами), 4 — А (усупереч наказам). Варіант В зайвий.'},
+ {t:'multi',q:'Прийменник чи прислівник? Визначте виділене слово.',opts:['прийменник','прислівник'],it:[['НАВКОЛО хати росли мальви.',0],['Діти бігали НАВКОЛО.',1],['Прийду БЛИЗЬКО п\'ятої години.',0],['Магазин зовсім БЛИЗЬКО.',1],['ВЗДОВЖ дороги стоять тополі.',0],['Поля розстилалися ОБАБІЧ.',1]],h:'Чи стоїть після слова іменник, якого воно стосується? Якщо так — це прийменник.',e:'Прийменник «тягне» за собою іменник (навколо хати, близько години, вздовж дороги). Прислівник стоїть самостійно й відповідає на питання де? (бігали навколо, близько, обабіч).'},
+ {t:'multi',q:'Які відношення виражає прийменник ПО?',opts:['часові','мети','кількісні','спорідненості','просторові'],it:[['приїду по святах',0],['пішов по воду',1],['по 25 осіб у групі',2],['брат по матері',3],['по діброві вітер віє',4],['зустрілися по обіді',0]],h:'Постав питання: коли? навіщо? скільки? ким доводиться? де?',e:'по святах, по обіді — часові (коли?); по воду — мети (по що? навіщо?); по 25 осіб — кількісні; брат по матері — спорідненості; по діброві — просторові (де?).'},
+ {t:'mc',q:'Яке значення виражає прийменник у сполуці «запізнився через негоду»?',o:['місце','час','причину','мету'],a:2,h:'Постав питання від дієслова: запізнився чому? з якої причини?',e:'«Через негоду» відповідає на питання «чому?», тож прийменник виражає причинові відношення.'}
+ ],
+ test:[
+ {t:'mc',q:'Правильно вжито прийменник у всіх рядках, ОКРІМ',o:['тричі на місяць, на знак нашої дружби','модне пальто по коліна, по останній моді','виконати за наказом, за всіма правилами','близько п\'ятої години, близько двох тонн','ласий до меду, беручкий до науки'],a:1,h:'Шукай калькований із російської вираз зі словом «мода».',e:'Правильно: «за останньою модою». Сполука «по коліна» — нормативна (об\'єктні відношення), а «по останній моді» — помилка.'},
+ {t:'mc',q:'Неправильно вжито прийменник у словосполученні',o:['вишивати по шовку','зустрітися по обіді','зайти по неуважності','відповідати по черзі'],a:2,h:'Яке словосполучення означає причину? Причину виражаємо прийменником «через».',e:'Правильно: «зайти через неуважність». Інші сполуки нормативні: по шовку (просторові), по обіді (часові), по черзі.'},
+ {t:'mc',q:'Редагування потребує одна із синонімічних сполук у рядку',o:['згадати між іншим / принагідно згадати','упродовж місяця / на протязі місяця','дотепер не з\'ясовано / досі не з\'ясовано','насамперед знати / передусім знати','знайти без зволікань / знайти негайно'],a:1,h:'Протяг — це вітер, що дме крізь вікна.',e:'«На протязі місяця» — помилка; правильно «протягом місяця» або «упродовж місяця».'},
+ {t:'mc',q:'Прийменник помилково вжито в реченні',o:['Гол забили через помилку центрального захисника.','Забудову здійснено згідно з ухвалою міської ради.','Завдяки бурі зруйновано багато автомобільних доріг.','Літня екзаменаційна сесія триває аж до липня.'],a:2,h:'«Завдяки» вживаємо тільки тоді, коли причина приносить користь.',e:'Буря, що руйнує дороги, — негативна причина. Правильно: «Через бурю зруйновано…».'},
+ {t:'mc',q:'Правильно вжито прийменник у варіанті',o:['виконувати по зразку','вишивати по шовку','лекція по історії','проживати по адресі','їхати по виклику'],a:1,h:'Лише в одному варіанті «по» має просторове значення (по поверхні чого?).',e:'«Вишивати по шовку» — нормативно. Інші: за зразком, лекція з історії, за адресою, за викликом.'},
+ {t:'mc',q:'Правильно вжито прийменник у реченні',o:['Скоро відбудеться чемпіонат по спортивній гімнастиці.','Я дуже хвилююся про мого молодшого брата Назара.','При вашій допомозі ми добре підготуємо презентацію.','Моя сестра охоче дала мені свій конспект по математиці.','Зараз перспективно працювати в галузі біотехнологій.'],a:4,h:'Перевір кожне «по», «про», «при»: у правильному реченні їх немає.',e:'Правильно: «в галузі біотехнологій». Інші: чемпіонат з гімнастики, хвилююся за брата, з вашою допомогою, конспект з математики.'},
+ {t:'mc',q:'Фігуристка, […] хворобу, блискуче виконала складний стрибок. Замість пропуску можуть стояти всі слова, ОКРІМ',o:['незважаючи на','не дивлячись на','забувши про','подолавши','попри'],a:1,h:'Одне з цих слів означає «не дивитися очима».',e:'У значенні допустовості вживаємо «незважаючи на» або «попри». «Не дивлячись на» — це дієприслівник «не дивитися» (Він ішов, не дивлячись на мене).'},
+ {t:'mc',q:'Прийменник У на місці пропуску слід уживати в усіх словах рядка',o:['перебував … Ватикані, експонат … музеї, наймиліше … світі','поїхати … відрядження, птах … небі, купити … аптеці','побувати … Львові, квітник … саду, покласти … узголів\'я','приведення … відповідність, участь … форумі, оселя … рушниках','висновок … статті, запевнили … добросусідстві, вишня … цвіту'],a:0,h:'Перед в, св, льв — пишемо «у»; між приголосними — теж «у».',e:'А: у Ватикані (перед в), у музеї (між приголосними), у світі (перед св). У Б «купити в аптеці» — між голосними пишемо «в».'},
+ {t:'mc',q:'Літеру У треба писати на місці всіх пропусків у рядку',o:['написати … твітері, підніматися … гори, постукав … вікно','зайти … фейсбук, написала … творі, переміг … змаганнях','обговорити … вайбері, поглянути …гору, проживає … Фастові','разом з …чителем, списалися … телеграмі, відпочивала … Сваляві','дякував …сім, фестиваль … Полтаві, зареєструвався … інстаграмі'],a:1,h:'Перед ф і тв — «у»; між приголосними — «у».',e:'Б: у фейсбук (перед ф), у творі (перед тв), у змаганнях (між приголосними). В інших рядках є позиції, де потрібне «в»: підніматися в гори, поглянути вгору, зареєструвався в інстаграмі.'},
+ {t:'mc',q:'Потрібно поставити В на місці всіх пропусків у рядку',o:['гуляли … саду, написано … творі, зібрався … відпустку','позичити … Ірини, записано … журналі, зустрічі … академії','успіхи … бізнесі, малювала … альбомі, побував … музеї','живуть … Олександрії, вихід … місто, черга … магазині','узяла … тумбочці, приїжджав … Житомир, співала … опері'],a:1,h:'«В» пишемо між голосними та після голосного перед приголосним (крім в, ф, тв, льв…).',e:'Б: позичити в Ірини, записано в журналі, зустрічі в академії — скрізь після голосного. В А «у творі» (перед тв), у В «побував у музеї» (між приголосними).'},
+ {t:'mc',q:'Разом треба писати всі прийменники в рядку',o:['з/під, на/зустріч','по/над, на/в/коло, за/для','під/час, з/посеред','у/зв\'язку з, в/наслідок','із/за, по/серед'],a:1,h:'У правильному рядку немає ні «з-», ні складених прийменників.',e:'Понад, навколо, задля — разом. У решті рядків є з-під, з-посеред, із-за (дефіс) або під час, у зв\'язку з (окремо).'},
+ {t:'mc',q:'Через дефіс пишемо прийменник у рядку',o:['з/поміж','по/при','на/супроти','під/час','на/передодні'],a:0,h:'Дефіс з\'являється, коли прийменник починається на з- / із-.',e:'З-поміж — через дефіс. Попри, насупроти, напередодні — разом; під час — окремо.'},
+ {t:'mc',q:'Помилку у вживанні прийменника допущено в словосполученні',o:['заходи щодо безпеки','екскурсія за маршрутом','заняття по фізиці','сказав на жарт','звернувся до лікаря'],a:2,h:'Назви шкільних предметів уживаємо з прийменником «з».',e:'Правильно: «заняття з фізики».'}
+ ],
+ find:[
+ {t:'find',q:'Клацніть на фрагмент із помилкою.',s:'Учні {згідно з} розкладом пишуть контрольну {по математиці} {у} вівторок.',a:[1],h:'Назви навчальних дисциплін уживаємо з прийменником «з».',e:'Правильно: «контрольну з математики». «Згідно з розкладом» і «у вівторок» — нормативно.'},
+ {t:'find',q:'Клацніть на фрагмент із помилкою.',s:'{Завдяки} ожеледиці сталося багато аварій, тому водії їдуть {з} обережністю {за} правилами.',a:[0],h:'Чи принесла ожеледиця щось добре?',e:'«Завдяки» — тільки для позитивної причини. Правильно: «Через ожеледицю сталося багато аварій».'},
+ {t:'find',q:'Клацніть на фрагмент із помилкою.',s:'Мій брат {хворіє грипом}, тому лікар прийшов {за викликом} {у} понеділок.',a:[0],h:'Хворіти на що?',e:'Правильно: «хворіє на грип». «За викликом» — нормативно.'},
+ {t:'find',q:'Клацніть на фрагмент із помилкою.',s:'{Не дивлячись на} дощ, туристи вирушили {до} гір {о} шостій ранку.',a:[0],h:'Туристи ж дивилися на дощ 🙂',e:'Правильно: «Незважаючи на дощ» або «Попри дощ».'},
+ {t:'find',q:'Тут ДВІ помилки. Знайдіть обидві.',s:'Лекція {по історії} відбудеться {згідно з} розкладом, а потім ми підемо {у} музей {на протязі} години.',a:[0,3],h:'Одна помилка — з назвою предмета, друга — з «вітром».',e:'Правильно: «лекція з історії», «протягом (упродовж) години».'},
+ {t:'find',q:'Клацніть на фрагмент із помилкою.',s:'{У результаті} перевірки виявилося, що він проживає {по адресі}, вказаній {у} заяві.',a:[1],h:'Проживати за чим?',e:'Правильно: «проживає за адресою».'},
+ {t:'find',q:'Клацніть на прийменник, ужитий з порушенням милозвучності.',s:'{У} серпні ми відпочивали {в} Львові, а потім поїхали {в} Одесу.',a:[1],h:'Як вимовити «в Львові»? Зручно?',e:'Перед льв пишемо «у»: «у Львові». «В Одесу» — після голосного перед голосним, правильно.'}
+ ],
+ edit:[
+ {t:'edit',q:'Відредагуйте словосполучення.',w:'зошит по географії',a:['зошит з географії','зошит із географії'],h:'Предмети: з + родовий відмінок.',e:'Правильно: зошит з географії.'},
+ {t:'edit',q:'Відредагуйте словосполучення.',w:'згідно закону',a:['згідно з законом','згідно із законом'],h:'Згідно з + орудний відмінок (ким? чим?).',e:'Правильно: згідно з законом (згідно із законом).'},
+ {t:'edit',q:'Відредагуйте словосполучення.',w:'відповідно інструкції',a:['відповідно до інструкції'],h:'Не вистачає маленького прийменника.',e:'Правильно: відповідно до інструкції.'},
+ {t:'edit',q:'Відредагуйте словосполучення.',w:'великий по обсягу',a:['великий за обсягом'],h:'Великий за чим?',e:'Правильно: великий за обсягом.'},
+ {t:'edit',q:'Відредагуйте словосполучення.',w:'відсутній із-за хвороби',a:['відсутній через хворобу'],h:'Причину позначаємо прийменником «через».',e:'Правильно: відсутній через хворобу. «Із-за» вказує на місце: вийшов із-за рогу.'},
+ {t:'edit',q:'Відредагуйте словосполучення.',w:'запізнився завдяки дощу',a:['запізнився через дощ'],h:'Хіба запізнення — це добре?',e:'Правильно: запізнився через дощ.'},
+ {t:'edit',q:'Відредагуйте словосполучення.',w:'їхати по виклику',a:['їхати за викликом'],h:'Їхати за чим?',e:'Правильно: їхати за викликом.'},
+ {t:'edit',q:'Відредагуйте словосполучення.',w:'автобус по замовленню',a:['автобус на замовлення','автобус за замовленням'],h:'Автобус на що?',e:'Правильно: автобус на замовлення.'},
+ {t:'edit',q:'Відредагуйте словосполучення.',w:'на протязі тижня',a:['протягом тижня','упродовж тижня','впродовж тижня'],h:'Заміни на один прийменник.',e:'Правильно: протягом (упродовж) тижня.'},
+ {t:'edit',q:'Відредагуйте словосполучення.',w:'при вашій допомозі',a:['з вашою допомогою','за вашою допомогою','за вашої допомоги'],h:'«При» означає «у присутності».',e:'Правильно: з вашою допомогою.'}
+ ]},
+
+{id:'conj',name:'Сполучник',place:'Острів Ланцюгів',emoji:'⛓️',c:'#f97316',c2:'#9a3412',
+ badge:{e:'⛓️',n:'Коваль ланцюгів'},
+ legend:'Острів Ланцюгів. Сполучники тримають логіку тексту: причину, умову, мету, протиставлення. Ентропія підміняє їх кальками («так як», «чим», «по мірі того як») і плутає «якби» з «як би». Завдання — відновити логічні зв\'язки та правопис.',
+ theory:[
+ {i:'🔗',t:'Що таке сполучник',h:`<p><b>Сполучник</b> — службова частина мови, що поєднує частини речення або однорідні члени речення: <span class="ex">Поезія — безмежний степ <u>і</u> лебединий легіт (В. Перевишко). Бачить вся земля, <u>що</u> незламна я (Л. Кава).</span></p>
+<div class="rule">Сполучник <b>не змінюється</b> і <b>не є членом речення</b>.</div>`},
+ {i:'⚖️',t:'Сурядні та підрядні',h:`<p>Для поєднання однорідних членів і рівноправних частин складного речення — <b>сурядні</b> сполучники: <span class="ex">Скрізь добре, <u>а</u> вдома найліпше.</span> Для зв'язку залежної частини з головною — <b>підрядні</b>: <span class="ex">Стають яснішими високі небеса, <u>коли</u> лунає мова тата й мами.</span></p>
+<div class="tbl"><table><tr><th>Сурядні</th><th>Приклади</th></tr>
+<tr><td>єднальні</td><td class="ex">і, й, та (= і), ні…ні, також</td></tr>
+<tr><td>протиставні</td><td class="ex">а, але, та (= але), проте, зате, однак</td></tr>
+<tr><td>розділові</td><td class="ex">або, чи, то…то, не то…не то, чи…чи</td></tr>
+<tr><td>градаційні</td><td class="ex">не тільки…а й, як…так і</td></tr></table></div>
+<div class="tbl"><table><tr><th>Підрядні</th><th>Приклади</th></tr>
+<tr><td>часові</td><td class="ex">коли, як тільки, відколи, поки, доки</td></tr>
+<tr><td>причинові</td><td class="ex">бо, тому що, оскільки, через те що, адже</td></tr>
+<tr><td>умовні</td><td class="ex">якщо, якби, коли б, як</td></tr>
+<tr><td>мети</td><td class="ex">щоб, аби, для того щоб</td></tr>
+<tr><td>допустові</td><td class="ex">хоч, хоча, нехай, дарма що</td></tr>
+<tr><td>порівняльні</td><td class="ex">як, мов, наче, неначе, ніби, немов</td></tr>
+<tr><td>з'ясувальні</td><td class="ex">що, щоб, ніби, як</td></tr>
+<tr><td>наслідкові</td><td class="ex">так що</td></tr></table></div>`},
+ {i:'🧩',t:'Будова і вживання',h:`<div class="tbl"><table><tr><th>За будовою</th><th>Приклади</th></tr>
+<tr><td>прості</td><td class="ex">і, а, але, бо, чи</td></tr>
+<tr><td>складні (пишемо разом)</td><td class="ex">якщо, якби, проте, зате, щоб, тобто, неначе</td></tr>
+<tr><td>складені (пишемо окремо)</td><td class="ex">тому що, через те що, так що, для того щоб</td></tr></table></div>
+<div class="tbl"><table><tr><th>За вживанням</th><th>Приклади</th></tr>
+<tr><td>одиничні</td><td class="ex">і, але, бо</td></tr>
+<tr><td>повторювані</td><td class="ex">і…і, ні…ні, то…то, чи…чи</td></tr>
+<tr><td>парні</td><td class="ex">не тільки…а й, як…так і, хоч…але</td></tr></table></div>`},
+ {i:'🕵️',t:'Сполучник чи сполучне слово?',h:`<div class="rule"><b>Сполучник</b> лише зв'язує частини, членом речення не є. <b>Сполучне слово</b> (займенник або прислівник) теж зв'язує, але є <b>членом речення</b>, на нього можна поставити логічний наголос, його можна замінити іншим словом.</div>
+<div class="tbl"><table><tr><th>Сполучник</th><th>Сполучне слово</th></tr>
+<tr><td class="ex">Я знаю, <u>що</u> він прийде.<br>(не замінимо на «який»)</td><td class="ex">Книжка, <u>що</u> лежить на столі, моя.<br>(що = яка; підмет)</td></tr>
+<tr><td class="ex">Так тихо, <u>що</u> чути годинник.</td><td class="ex">Розкажи, <u>що</u> ти бачив. (додаток)</td></tr></table></div>
+<div class="tip">Потрібно розрізняти сполучники та співзвучні з ними інші частини мови.</div>`},
+ {i:'✍️',t:'Правопис: разом чи окремо',h:`<div class="pairs">
+<div class="pair"><b>зате</b> (= але): <span class="ex">Я не прийшов, зате подзвонив.</span><br><b>за те</b> (за що?): <span class="ex">Дякую за те, що допоміг.</span></div>
+<div class="pair"><b>проте</b> (= але): <span class="ex">Було пізно, проте ми працювали.</span><br><b>про те</b> (про що?): <span class="ex">Розкажи про те, що бачив.</span></div>
+<div class="pair"><b>щоб</b> (мета): <span class="ex">Прийшов, щоб допомогти.</span><br><b>що б</b> (займенник + частка): <span class="ex">Що б ти не робив, роби сумлінно.</span></div>
+<div class="pair"><b>якби</b> (= коли б, умова): <span class="ex">Якби знав, прийшов би.</span><br><b>як би</b> (прислівник + частка): <span class="ex">Як би мені хотілося! Як би там не було.</span></div>
+<div class="pair"><b>тож</b> (= отже): <span class="ex">Небо захмарилося, тож буде дощ.</span><br><b>то ж</b>: <span class="ex">То ж були щасливі дні!</span></div>
+<div class="pair"><b>також, теж</b> (= і): <span class="ex">Я теж прийду.</span><br><b>так само, те ж</b>: <span class="ex">Зроби так само. Це те ж саме.</span></div></div>
+<div class="rule">Перевірка: якщо можна вставити слово між частинами або поставити питання (<i>за що? про що?</i>) — пиши <b>окремо</b>.</div>`},
+ {i:'🎵',t:'І чи Й?',h:`<div class="tbl"><table><tr><th>Пишемо</th><th>Коли</th><th>Приклади</th></tr>
+<tr><td><b>й</b></td><td>між голосними; після голосного перед приголосним</td><td class="ex">Олена й Оксана; синя й жовта</td></tr>
+<tr><td><b>і</b></td><td>між приголосними; після приголосного перед голосним; на початку речення; після паузи; перед і, ї, й, є, ю, я</td><td class="ex">січень і лютий; новий і старий; Сергій і Тетяна; Микола і Іван</td></tr></table></div>
+<div class="tip">Після <b>й</b> завжди пишемо <b>і</b>: <span class="ex">Сергій і Тетяна, перший і другий</span>.</div>`},
+ {i:'🪤',t:'Культура мовлення',h:`<div class="tbl"><table><tr><th>❌ Неправильно</th><th>✅ Правильно</th></tr>
+<tr><td class="wrong">сильніший, чим брат</td><td class="right">сильніший, ніж брат / за брата</td></tr>
+<tr><td class="wrong">так як було пізно (причина)</td><td class="right">оскільки (бо, тому що) було пізно</td></tr>
+<tr><td class="wrong">по мірі того як</td><td class="right">у міру того як</td></tr>
+<tr><td class="wrong">Викладач зрадів, тобто почув…</td><td class="right">Викладач зрадів, бо (адже, оскільки) почув…</td></tr></table></div>
+<div class="rule">«Тобто» — пояснювальний сполучник, він не може виражати причину.</div>`}
+ ],
+ practice:[
+ {t:'multi',q:'Сурядний чи підрядний сполучник ужито в реченні?',opts:['сурядний','підрядний'],it:[['Скрізь добре, А вдома найліпше.',0],['Стають яснішими небеса, КОЛИ лунає мова.',1],['Падав сніг, БО прийшла зима.',1],['НЕ ТО сніг, НЕ ТО дощ.',0],['Я знаю, ЩО ти прийдеш.',1],['Сонце зайшло, І стало прохолодно.',0],['ХОЧ було пізно, ми працювали.',1],['Хочу, ЩОБ ти мене зрозумів.',1]],h:'Чи можна від однієї частини поставити питання до іншої? Якщо так — сполучник підрядний.',e:'Сурядні: а, не то…не то, і — частини рівноправні. Підрядні: коли (час), бо (причина), що (з\'ясувальний), хоч (допуст), щоб (мета).'},
+ {t:'multi',q:'До якої групи належить сурядний сполучник?',opts:['єднальний','протиставний','розділовий'],it:[['зате',1],['або',2],['ні…ні',0],['однак',1],['то…то',2],['й',0],['не то…не то',2],['проте',1]],h:'Єднальні з\'єднують, протиставні — протиставляють, розділові — пропонують вибір або чергування.',e:'Єднальні: ні…ні, й. Протиставні: зате, однак, проте. Розділові: або, то…то, не то…не то.'},
+ {t:'multi',q:'І чи Й? (із презентації)',opts:['і','й'],it:[['Січень … лютий',0],['понеділок … вівторок',0],['Микола … Іван',0],['Олена … Оксана',1],['Сергій … Тетяна',0],['новий … старий',0],['синя … жовта',1],['тут … там',0]],h:'Подивись на кінець першого слова й початок другого: голосний чи приголосний?',e:'Й — між голосними (Олена й Оксана) та після голосного перед приголосним (синя й жовта). І — між приголосними, після й та перед І (Микола і Іван).'},
+ {t:'multi',q:'Визначте будову сполучника.',opts:['простий','складний','складений'],it:[['і',0],['якщо',1],['тому що',2],['бо',0],['зате',1],['через те що',2],['тобто',1],['для того щоб',2]],h:'Простий — одна основа; складний — кілька частин, злитих в одне слово; складений — кілька окремих слів.',e:'Прості: і, бо. Складні: якщо, зате, тобто. Складені: тому що, через те що, для того щоб.'},
+ {t:'multi',q:'ЩО — сполучник чи сполучне слово?',opts:['сполучник','сполучне слово'],it:[['Я знаю, ЩО він прийде.',0],['Книжка, ЩО лежить на столі, моя.',1],['Розкажи, ЩО ти бачив.',1],['Так тихо, ЩО чути годинник.',0],['На полях, ЩО розстилалися обабіч, чулися шерехи.',1]],h:'Спробуй замінити «що» на «який». Вийшло? Тоді це сполучне слово (займенник).',e:'Сполучне слово є членом речення: що = яка (підмет), що = чого (додаток), що = які. Сполучник лише зв\'язує частини.'},
+ {t:'mc',q:'У якому реченні сполучник ТА має значення «але»?',o:['Батько та мати пішли на роботу.','Сонце сідає, та ще тепло.','Ходили по гриби та ягоди.','Ми співали та танцювали.'],a:1,h:'Спробуй підставити «і» або «але» замість «та».',e:'«Сонце сідає, але ще тепло» — протиставний сполучник. В інших реченнях «та» = «і» (єднальний).'}
+ ],
+ test:[
+ {t:'mc',q:'У реченні «Викладач дуже зрадів, … почув самостійні судження студентів» може бути кожен з названих сполучників, ОКРІМ',o:['бо','адже','тобто','оскільки','тому що'],a:2,h:'Друга частина пояснює причину радості. Який сполучник не вміє виражати причину?',e:'«Тобто» — пояснювальний сполучник (= а саме), він не виражає причини. Бо, адже, оскільки, тому що — причинові.'},
+ {t:'mc',q:'Виділене слово є сполучником, і його треба писати разом у реченні',o:['Як/би мені хотілося, щоб літо ніколи не закінчувалося!','Про/те, що сьогодні свято, ми дізналися випадково.','Як/би ви прокинулися раніше, то не запізнилися б.','Станьте за/те дерево, у якого розкішна крона.','Поміркуйте про/те, що порадити своїм друзям.'],a:2,h:'Заміни на «коли б». Де це вдається без втрати змісту?',e:'«Якби ви прокинулися раніше» = «коли б ви прокинулися» — умовний сполучник, разом. В А «як би» — прислівник + частка; Б, Г, Д — прийменник + займенник.'},
+ {t:'mc',q:'Виділене слово є сполучником і його треба писати разом у реченні',o:['Як/би дівчата не любили гомоніти, а мовчать.','Як/би не було важко, іди до своєї мети.','Як/би знав я чари, що спиняють хмари.','Як/би там не було, ми мали це перевірити.','Як/би хотілося мені щастя знайти у світі.'],a:2,h:'У конструкціях «як би … не» пишемо окремо.',e:'«Якби знав я чари» = «коли б знав» — сполучник умови. В інших реченнях «як би не…», «як би хотілося» — окремо.'},
+ {t:'mc',q:'Виділене слово є сполучником і його слід писати разом у реченні',o:['Вибач мені за/те, що була неввічлива.','Ранні птахи сповістили про/те, що займається новий день.','То/ж не дівчина, а справжнісінький вихор.','Як/би не переймався, балачками визнання не здобудеш.','Як/би знали, не те б заспівали.'],a:4,h:'Знову шукай умову: «коли б».',e:'Д: «Якби знали» = «коли б знали». А, Б — за те, про те (за що? про що?); В — «то ж» (займенник + частка); Г — «як би не».'},
+ {t:'match',q:'З\'ясуйте, якою частиною мови є виділене слово (цифра позначає наступне слово). «На полях, (1)що розстилалися (2)обабіч, чулися невиразні шерехи: (3)то тріск сухого бур\'яну, то причаєне (4)шарудіння.»',l:['що','обабіч','то','шарудіння'],r:['іменник','займенник','прислівник','прийменник','сполучник'],a:[1,2,4,0],h:'«Що» = «які»? Після «обабіч» немає іменника. «То… то» повторюється.',e:'1 — Б (що = які, займенник — сполучне слово), 2 — В (прислівник, бо немає залежного іменника), 3 — Д (повторюваний розділовий сполучник то…то), 4 — А (іменник).'},
+ {t:'mc',q:'Виділене слово треба писати разом у реченні',o:['Що/б ти не робив, роби сумлінно.','Я прийшов, що/б допомогти тобі.','Що/б ти хотів почитати?','Про/те, що сталося, ніхто не знав.','За/те дерево не ховайся.'],a:1,h:'Мета: навіщо прийшов?',e:'«Щоб допомогти» — сполучник мети. В А і В «що б» — займенник + частка; Г, Д — прийменник + займенник.'},
+ {t:'mc',q:'Підрядний сполучник ужито в реченні',o:['Світало, і село прокидалося.','Я хотів прийти, але захворів.','Або дощ, або сніг.','Ми вийшли надвір, бо в хаті було душно.','То грім гримить, то блискавка спалахує.'],a:3,h:'Від якої частини можна поставити питання «чому?»',e:'«Бо» — підрядний причиновий сполучник. Інші — сурядні: і, але, або…або, то…то.'},
+ {t:'mc',q:'Протиставний сполучник ужито в реченні',o:['Сонце сідає, та ще тепло.','Батько та мати працюють у полі.','Чи то сон, чи то ява.','Ми знали, що він повернеться.','Якщо підеш, то скажи.'],a:0,h:'Знайди «та», яке можна замінити на «але».',e:'А: «та» = «але» — протиставний. Б: «та» = «і» — єднальний. В — розділовий, Г і Д — підрядні.'},
+ {t:'mc',q:'Помилку у вживанні сполучника допущено в реченні',o:['Краще пізно, ніж ніколи.','Він виявився сильнішим, чим ми думали.','Оскільки йшов дощ, ми залишилися вдома.','У міру того як смеркало, ставало холодніше.','Ми не тільки читали, а й обговорювали.'],a:1,h:'У порівнянні українською кажемо «ніж».',e:'Правильно: «сильнішим, ніж ми думали». «Чим» у порівнянні — русизм.'},
+ {t:'mc',q:'Виділене слово є сполучником і пишеться разом у реченні',o:['Він зробив так/само, як ти.','Я не люблю каву, за/те люблю чай.','Дякую за/те, що допоміг.','Що/б ти не казав, я вірю.','Як/би це краще пояснити?'],a:1,h:'Яке слово можна замінити на «але»?',e:'«Зате люблю чай» = «але люблю чай» — протиставний сполучник, разом.'},
+ {t:'mc',q:'Складений сполучник ужито в реченні',o:['Ми поспішали, бо запізнювалися.','Він мовчав, тому що не знав відповіді.','Хоч не хочеш, а роби.','Якщо буде час, зайду.','Усе вкрилося снігом, і стало тихо.'],a:1,h:'Складений сполучник складається з кількох окремих слів.',e:'«Тому що» — складений причиновий сполучник, пишеться окремо.'}
+ ],
+ find:[
+ {t:'find',q:'Клацніть на сполучник, ужитий з помилкою.',s:'Він бігає швидше, {чим} я, {тому що} щодня тренується {і} не пропускає занять.',a:[0],h:'У порівнянні — «ніж».',e:'Правильно: «швидше, ніж я» або «швидше за мене».'},
+ {t:'find',q:'Клацніть на сполучник, ужитий з помилкою.',s:'{Так як} надворі похолоднішало, ми вдягнули куртки, {щоб} не застудитися {й} не захворіти.',a:[0],h:'Причину виражають «бо», «оскільки», «тому що».',e:'Правильно: «Оскільки надворі похолоднішало…».'},
+ {t:'find',q:'Клацніть на слово з помилкою в написанні.',s:'Я не прийшов, {за те} подзвонив, {щоб} попередити, {що} затримаюся.',a:[0],h:'Тут «за те» означає «але».',e:'Правильно: «зате подзвонив» — протиставний сполучник, разом.'},
+ {t:'find',q:'Клацніть на слово з помилкою в написанні.',s:'{Якби} ти знав, {як би} мені хотілося, {що б} ти залишився!',a:[2],h:'Яке слово виражає бажання / мету?',e:'Правильно: «щоб ти залишився» — сполучник. «Якби ти знав» (умова) і «як би мені хотілося» (окремо) — правильно.'},
+ {t:'find',q:'Клацніть на помилку в чергуванні і/й.',s:'Брат {й} сестра пішли до школи, {а} Оля {й} Марко — у садок.',a:[0],h:'Між двома приголосними…',e:'Правильно: «Брат і сестра» (між приголосними). «Оля й Марко» — після голосного перед приголосним, правильно.'},
+ {t:'find',q:'Клацніть на сполучник, ужитий з помилкою.',s:'{По мірі того як} сонце піднімалося, ставало тепліше, {проте} вітер не вщухав, {і} хвилі здіймалися.',a:[0],h:'Це калька з російської мови.',e:'Правильно: «У міру того як сонце піднімалося…».'}
+ ],
+ edit:[
+ {t:'edit',q:'Відредагуйте речення.',w:'Він вищий, чим брат.',a:['він вищий ніж брат','він вищий за брата','він вищий від брата'],h:'Заміни «чим».',e:'Правильно: Він вищий, ніж брат (вищий за брата).'},
+ {t:'edit',q:'Відредагуйте речення.',w:'Так як було пізно, ми пішли додому.',a:['оскільки було пізно ми пішли додому','через те що було пізно ми пішли додому','тому що було пізно ми пішли додому','бо було пізно ми пішли додому','ми пішли додому бо було пізно','ми пішли додому оскільки було пізно','ми пішли додому тому що було пізно'],h:'Причиновий сполучник: оскільки, бо, тому що.',e:'Правильно: Оскільки було пізно, ми пішли додому.'},
+ {t:'edit',q:'Відредагуйте сполуку.',w:'по мірі того як',a:['у міру того як','в міру того як'],h:'У … того як.',e:'Правильно: у міру того як.'},
+ {t:'edit',q:'Виправте написання.',w:'Я прийшов, що б допомогти.',a:['я прийшов щоб допомогти'],h:'Тут виражено мету.',e:'Правильно: Я прийшов, щоб допомогти.'},
+ {t:'edit',q:'Виправте сполучник.',w:'брат й сестра',a:['брат і сестра','брат та сестра'],h:'Між приголосними.',e:'Правильно: брат і сестра.'},
+ {t:'edit',q:'Виправте написання.',w:'Я не люблю каву, за те люблю чай.',a:['я не люблю каву зате люблю чай'],h:'«За те» = «але».',e:'Правильно: Я не люблю каву, зате люблю чай.'}
+ ]},
+
+{id:'part',name:'Частка',place:'Долина Самоцвітів',emoji:'💎',c:'#8b5cf6',c2:'#5b21b6',
+ badge:{e:'💎',n:'Хранитель самоцвітів'},
+ legend:'Долина Самоцвітів. Частки — найменші одиниці смислу: вони передають сумнів, наполегливість, заперечення й творять форми слів. Тут перевіряють найскладніше на НМТ: «не» з різними частинами мови, дефіс чи окреме написання, розрізнення частки й співзвучних слів.',
+ theory:[
+ {i:'✨',t:'Що таке частка',h:`<p><b>Частка</b> — службова частина мови, що надає словам чи реченням додаткових відтінків у значенні або слугує для творення слів чи їхніх форм: <span class="ex">«Ой гарна <u>ж</u> дівчина, як рай!» — подумав Лаврін (І. Нечуй-Левицький). <u>Хай</u> не гаснуть зірниці! (Х. Соловій).</span></p>
+<div class="rule">Частки <b>не мають лексичного значення</b>, тому <b>членами речення не бувають</b>.</div>`},
+ {i:'🗂️',t:'Розряди часток',h:`<div class="tbl"><table><tr><th>Розряд</th><th>Роль</th><th>Приклади</th></tr>
+<tr><td><b>Формотворчі</b></td><td>творять форми слів (умовний, наказовий спосіб)</td><td class="ex">би (б), хай, нехай, най: прочитав би, хай живе</td></tr>
+<tr><td><b>Словотворчі</b></td><td>творять нові слова</td><td class="ex">аби-, де-, -сь, будь-, -небудь, казна-, хтозна-, ні-: абихто, дехто, щось, будь-який</td></tr>
+<tr><td><b>Модальні</b></td><td>виражають відтінки значень</td><td>див. нижче</td></tr></table></div>
+<div class="tbl"><table><tr><th>Модальні частки</th><th>Приклади</th></tr>
+<tr><td>заперечні</td><td class="ex">не, ні</td></tr>
+<tr><td>питальні</td><td class="ex">чи, хіба, невже</td></tr>
+<tr><td>підсилювальні</td><td class="ex">ж (же), бо, -таки, навіть, аж, і, ще, вже</td></tr>
+<tr><td>видільно-обмежувальні</td><td class="ex">лише, тільки, хоч, хоча б, саме, якраз</td></tr>
+<tr><td>вказівні</td><td class="ex">ось, от, он, онде, оце, ото</td></tr>
+<tr><td>стверджувальні</td><td class="ex">так, еге ж, атож, авжеж</td></tr>
+<tr><td>окличні</td><td class="ex">що за, як</td></tr>
+<tr><td>спонукальні</td><td class="ex">хай, нехай, бодай, давай</td></tr>
+<tr><td>порівняльні</td><td class="ex">ніби, наче, неначе, мов, немов</td></tr></table></div>`},
+ {i:'🎨',t:'Яких відтінків додають частки',h:`<p>Порівняйте (із презентації):</p>
+<div class="rule"><span class="ex">Принеси води. → Принеси<u>-но</u> води. → <u>Та</u> принеси <u>ж бо</u> води! → <u>Чи не</u> приніс <u>би</u> ти води?</span><br>Від прохання — до наполегливої вимоги і ввічливого запитання.</div>
+<div class="rule"><span class="ex">Ти не прочитав твору. → <u>Хіба</u> ти не прочитав твору? <u>Невже</u> ти не прочитав твору? Ти <u>ж таки</u> не прочитав твору.</span><br>Здивування, сумнів, докір.</div>
+<div class="rule"><span class="ex">Рідна ненько, я люблю тебе. → О рідна ненько, <u>як же</u> я тебе люблю!</span><br>Захоплення, емоційне підсилення.</div>`},
+ {i:'✍️',t:'Правопис часток',h:`<div class="pairs">
+<div class="pair"><b>РАЗОМ</b>: аби-, де-, -сь, ні- (без прийменника)<br><span class="ex">абихто, деякі, щось, ніхто, мовби, нібито, невже</span></div>
+<div class="pair"><b>ЧЕРЕЗ ДЕФІС</b>: будь-, -небудь, казна-, хтозна-, бозна-, -бо, -но, -то, -от, -таки (після слова)<br><span class="ex">будь-хто, хто-небудь, казна-який, тільки-но, співай-бо, якось-то, пішов-таки, все-таки</span></div>
+<div class="pair"><b>ОКРЕМО</b>: би (б), ж (же), таки перед словом; частки з прийменником між ними<br><span class="ex">прочитав би, ти ж, таки знав, хіба що, ні з ким, де про кого, все ж таки, чим би то</span></div></div>
+<div class="tip">Якщо частка відділена від слова іншою часткою — пишемо <b>окремо</b>: <span class="ex">все-таки</span>, але <span class="ex">все ж таки</span>.</div>`},
+ {i:'🚫',t:'НЕ з різними частинами мови',h:`<div class="tbl"><table><tr><th>Разом</th><th>Окремо</th></tr>
+<tr><td>слово без <b>не</b> не вживається: <span class="ex">ненавидіти, непокоїтися, негода, невдаха</span></td><td>з дієсловами: <span class="ex">не спішив, не знаю</span></td></tr>
+<tr><td>можна замінити синонімом без не: <span class="ex">невеликий (малий), неправда (брехня)</span></td><td>є протиставлення: <span class="ex">не рожевим, а червоним</span></td></tr>
+<tr><td>дієприкметник-означення без залежних слів: <span class="ex">непрочитаний лист</span></td><td>дієприкметник із залежними словами: <span class="ex">не прочитаний учнем лист</span></td></tr>
+<tr><td>з префіксом недо- (неповнота дії): <span class="ex">недочувати, недооцінити</span></td><td>прикметник і дієприкметник-присудок: <span class="ex">Ця річка не широка. Есе не прочитане.</span></td></tr>
+<tr><td><span class="ex">нездужати (хворіти), неславити (ганьбити)</span></td><td><span class="ex">не здужати (не змогти), не славити (не прославляти)</span></td></tr>
+<tr><td></td><td>з дієприслівниками: <span class="ex">не знаючи, не спитавши</span> (але: <span class="ex">ненавидячи</span>)</td></tr></table></div>
+<div class="rule"><b>НІ</b> пишемо разом у заперечних займенниках і прислівниках: <span class="ex">ніхто, ніщо, ніколи, нізвідки</span>; окремо — з прийменником і як повторювану частку: <span class="ex">ні з ким, ні до чого; ні риба ні м'ясо</span>.</div>`},
+ {i:'🔍',t:'Частка чи інша частина мови?',h:`<div class="tbl"><table><tr><th>Частка</th><th>Інша частина мови</th></tr>
+<tr><td class="ex"><u>Що</u> за краса! (оклична частка)</td><td class="ex">Я знаю, <u>що</u> ти тут (сполучник).</td></tr>
+<tr><td class="ex"><u>Та</u> годі вже! (підсилювальна)</td><td class="ex">Батько <u>та</u> мати (сполучник).</td></tr>
+<tr><td class="ex"><u>І</u> ти тут? (підсилювальна)</td><td class="ex">Сонце <u>і</u> вітер (сполучник).</td></tr>
+<tr><td class="ex"><u>Так</u>, я прийду (стверджувальна).</td><td class="ex">Зроби <u>так</u>, як я (прислівник).</td></tr>
+<tr><td class="ex"><u>Хай</u> щастить! (формотворча)</td><td class="ex">Хоч і <u>хай</u>… (рідко — сполучник: <i>хай і важко, а йду</i>).</td></tr></table></div>
+<div class="tip">Потрібно розрізняти частки та співзвучні з ними інші частини мови.</div>`}
+ ],
+ practice:[
+ {t:'multi',q:'До якого розряду належить частка?',opts:['формотворча','словотворча','модальна'],it:[['НЕХАЙ буде мир',0],['хто-НЕБУДЬ',1],['НЕВЖЕ ти прийшов?',2],['прочитав БИ',0],['ДЕхто',1],['ТІЛЬКИ ти зможеш',2],['ХАЙ співають',0],['КАЗНА-що',1]],h:'Формотворча змінює форму дієслова, словотворча утворює нове слово, модальна додає відтінок.',e:'Формотворчі: нехай, би, хай (утворюють наказовий / умовний спосіб). Словотворчі: -небудь, де-, казна-. Модальні: невже, тільки.'},
+ {t:'multi',q:'Яке значення має модальна частка?',opts:['питальна','заперечна','видільна','вказівна','підсилювальна','стверджувальна'],it:[['ЧИ підеш завтра?',0],['Я НЕ знаю.',1],['ЛИШЕ ти мене розумієш.',2],['ОСЬ і весна.',3],['Ти Ж обіцяв!',4],['ТАК, я згоден.',5]],h:'Яке враження додає частка до речення?',e:'чи — питальна; не — заперечна; лише — видільно-обмежувальна; ось — вказівна; ж — підсилювальна; так — стверджувальна.'},
+ {t:'multi',q:'Як пишемо? (із презентації)',opts:['разом','через дефіс','окремо'],it:[['аби(хто)',0],['де(які)',0],['що(сь)',0],['каз(з)на(який)',1],['хіба(що)',2],['тільки(но)',1],['пішов(таки)',1]],h:'аби-, де-, -сь — разом; казна-, -но, -таки (після дієслова) — через дефіс.',e:'абихто, деякі, щось, казна-який, хіба що, тільки-но, пішов-таки.'},
+ {t:'multi',q:'Як пишемо? (продовження)',opts:['разом','через дефіс','окремо'],it:[['співай(бо)',1],['ні(з)ким',2],['не(в)же',0],['все(ж)таки',2],['будь(хто)',1],['таки(знав)',2],['прочитав(би)',2]],h:'Якщо між частками є інше слово або прийменник — окремо.',e:'співай-бо, ні з ким, невже, все ж таки, будь-хто, таки знав, прочитав би.'},
+ {t:'multi',q:'НЕ — разом чи окремо?',opts:['разом','окремо'],it:[['(не)прочитаний лист',0],['(не)прочитаний учнем лист',1],['лист (не)прочитаний (присудок)',1],['(не)навидіти брехню',0],['(не)знаючи броду',1],['(не)здужати (= хворіти)',0],['(не)здужати підняти мішок',1],['(не)дочувати (= погано чути)',0],['(не)рожевий, а червоний',1]],h:'Перевір: є залежні слова? протиставлення? слово вживається без не?',e:'Разом: непрочитаний, ненавидіти, нездужати (хворіти), недочувати. Окремо: дієприкметник із залежним словом або присудок, дієприслівник, не здужати (не змогти), протиставлення.'},
+ {t:'multi',q:'Частка чи інша частина мови?',opts:['частка','інша частина мови'],it:[['ЩО за краса!',0],['Я знаю, ЩО ти тут.',1],['ТА годі вже!',0],['Батько ТА мати.',1],['І ти тут?',0],['ТАК, я прийду.',0],['Зроби ТАК, як я.',1]],h:'Частка додає відтінок, а сполучник з\'єднує, прислівник відповідає на питання «як?».',e:'Частки: що за (оклична), та (підсилювальна), і (підсилювальна), так (стверджувальна). Інші: що, та — сполучники; так (як?) — прислівник.'},
+ {t:'mc',q:'Якого відтінку додають частки в реченні «Та принеси ж бо води!»?',o:['сумніву','наполегливого спонукання','заперечення','питання'],a:1,h:'Порівняй із простим «Принеси води».',e:'Частки «та», «ж», «бо» підсилюють прохання, роблячи його наполегливою вимогою.'}
+ ],
+ test:[
+ {t:'mc',q:'Прочитайте текст: «(1) Після не/довгої темної ночі починало світати. (2) Край неба вже горів не/рожевим огнем, а ясно-червоним полум\'ям. (6) Обізвалася трава не/впевненими голосами… (7) У повітрі бриніла не/перевершена жайворонкова пісня.» Окремо в тексті треба писати сполуку слів',o:['не/довгої','не/рожевим','не/впевненими','не/перевершена'],a:1,h:'Шукай протиставлення.',e:'«Не рожевим, а ясно-червоним» — протиставлення, тому окремо. Недовгої, невпевненими, неперевершена — разом.'},
+ {t:'mc',q:'Частку НЕ треба писати окремо в усіх словах рядка',o:['(не)знаючи, (не)прочитаний учнем, (не)спішив','(не)дбалий учень, (не)сказав, (не)мов','(не)доглянутий сад, (не)спитавши, (не)вміло','(не)вже, (не)погода, (не)мов','(не)вдовзі, (не)здужати (хворіти), (не)забаром'],a:0,h:'Шукай рядок із дієприслівником, дієприкметником із залежним словом і дієсловом.',e:'А: не знаючи (дієприслівник), не прочитаний учнем (є залежне слово), не спішив (дієслово). В інших рядках є слова, що пишуться разом.'},
+ {t:'mc',q:'Разом з НЕ треба писати слово в рядку',o:['(не)дописана мною картина','(не)з\'ясовані вчасно питання','(не)знаючи правил','(не)покоїтися через скаргу сусідів','річка (не)широка (присудок)'],a:3,h:'Яке дієслово без не не вживається?',e:'«Непокоїтися» без не не вживається — разом. А, Б — дієприкметники із залежними словами; В — дієприслівник; Д — присудок.'},
+ {t:'mc',q:'Через дефіс пишемо частку в рядку',o:['аби/хто','хто/небудь','ні/з/ким','хіба/що','все/ж/таки'],a:1,h:'Частка -небудь завжди через дефіс.',e:'Хто-небудь. Абихто — разом; ні з ким, хіба що, все ж таки — окремо.'},
+ {t:'mc',q:'Формотворчу частку вжито в реченні',o:['Невже це правда?','Хай щастить тобі в дорозі!','Тільки вперед!','Ось і осінь.','Навіть сонце сховалося.'],a:1,h:'Яка частка утворює форму наказового способу?',e:'«Хай щастить» — форма наказового способу, утворена формотворчою часткою «хай».'},
+ {t:'mc',q:'Виділене слово є часткою в реченні',o:['Я знаю, ЩО ти прийдеш.','ЩО за чудовий ранок!','ЩО бачиш, те й малюй.','Книжка, ЩО лежить на столі, нова.','Він вийшов, ЩОБ подихати.'],a:1,h:'Оклична частка «що за».',e:'«Що за чудовий ранок!» — оклична частка. А — сполучник, В і Г — займенник, Д — сполучник.'},
+ {t:'mc',q:'Виділене слово НЕ є часткою в реченні',o:['ТІЛЬКИ в праці відчуваєш себе окриленим.','Не знаю, ЧИ доведеться мені ще раз побувати в Києві.','Як хочеться почути ще ХОЧ раз ніжну пісню.','ХАЙ завжди сіється добро на полі життя.','ОСЬ і настала весна.'],a:1,h:'Яке слово з\'єднує частини складного речення?',e:'«Чи» тут з\'єднує головну і підрядну частини — це сполучник. Тільки, хоч, хай, ось — частки.'},
+ {t:'mc',q:'Правильно написано всі слова в рядку',o:['абихто, казна-що, тільки-но','аби-хто, казна що, тільки но','абихто, казнащо, тільки-но','аби хто, казна-що, тількино','абихто, казна-що, тількино'],a:0,h:'аби- разом, казна- і -но через дефіс.',e:'Правильно: абихто, казна-що, тільки-но.'},
+ {t:'mc',q:'Окремо з НЕ пишемо дієприкметник у реченні',o:['На столі лежав (не)прочитаний лист.','Перед нами (не)скошене поле.','Робота ще (не)завершена.','(Не)вивчений матеріал треба повторити.','Це (не)зораний клин.'],a:2,h:'Знайди дієприкметник у ролі присудка.',e:'«Робота не завершена» — дієприкметник є присудком, тому окремо.'},
+ {t:'mc',q:'Частку НІ треба писати окремо в рядку',o:['ні/хто','ні/коли','ні/з/ким','ні/чий','ні/звідки'],a:2,h:'Між часткою і займенником є прийменник.',e:'«Ні з ким» — окремо, бо є прийменник. Ніхто, ніколи, нічий, нізвідки — разом.'}
+ ],
+ find:[
+ {t:'find',q:'Клацніть на слово з помилкою.',s:'Ми {не спішили} додому, бо {небо} було {не ймовірно} гарне, а повітря {невловимо} пахло весною.',a:[2],h:'Яке слово без не не вживається?',e:'Правильно: «неймовірно» — разом (прислівник, що без не не вживається в цьому значенні).'},
+ {t:'find',q:'Клацніть на слово з помилкою.',s:'{Хтось} постукав у двері, але {ні хто} не відчинив, бо {будь-хто} міг бути там.',a:[1],h:'Заперечний займенник без прийменника…',e:'Правильно: «ніхто» — разом.'},
+ {t:'find',q:'Клацніть на слово з помилкою.',s:'{Тільки но} сонце зійшло, ми {все ж таки} вирушили, бо {хтось} нас чекав.',a:[0],h:'Частка -но приєднується дефісом.',e:'Правильно: «тільки-но». «Все ж таки» — окремо, бо частки розділені.'},
+ {t:'find',q:'Клацніть на слово з помилкою.',s:'Лист {непрочитаний}, бо адресат {не з\'явився}, а {неуважний} листоноша поклав його не туди.',a:[0],h:'Дієприкметник тут є присудком.',e:'Правильно: «Лист не прочитаний» — дієприкметник-присудок пишемо з не окремо.'},
+ {t:'find',q:'Клацніть на слово з помилкою.',s:'{Казна що} відбувалося: {хтось} кричав, {дехто} плакав.',a:[0],h:'Частка казна- …',e:'Правильно: «казна-що» — через дефіс.'},
+ {t:'find',q:'Клацніть на слово з помилкою.',s:'{Співай бо}, сестро, {хай} усі почують, {як же} гарно ти співаєш!',a:[0],h:'Частка -бо після дієслова.',e:'Правильно: «Співай-бо».'},
+ {t:'find',q:'Клацніть на слово з помилкою.',s:'Він тиждень {не здужав} і лежав у ліжку, тому {не міг} піти до школи і {не знав} новин.',a:[0],h:'Тут «здужати» означає «хворіти».',e:'Правильно: «нездужав» (= хворів) — разом. «Не здужав» = «не зміг».'}
+ ],
+ edit:[
+ {t:'edit',q:'Запишіть правильно (через пробіл або кому).',w:'аби-хто, казна що, хто небудь',a:['абихто казна-що хто-небудь'],h:'аби- — разом, казна- і -небудь — через дефіс.',e:'Правильно: абихто, казна-що, хто-небудь.'},
+ {t:'edit',q:'Запишіть правильно.',w:'тільки но, співай бо, все-ж-таки',a:['тільки-но співай-бо все ж таки'],h:'-но і -бо після слова — дефіс; ж розділяє — окремо.',e:'Правильно: тільки-но, співай-бо, все ж таки.'},
+ {t:'edit',q:'Відредагуйте речення.',w:'Книжка непрочитана.',a:['книжка не прочитана'],h:'Дієприкметник — присудок.',e:'Правильно: Книжка не прочитана.'},
+ {t:'edit',q:'Запишіть правильно.',w:'не навидіти, не покоїтися',a:['ненавидіти непокоїтися'],h:'Ці дієслова без не не вживаються.',e:'Правильно: ненавидіти, непокоїтися.'},
+ {t:'edit',q:'Запишіть правильно.',w:'Принеси но води!',a:['принеси-но води'],h:'Частка -но після дієслова.',e:'Правильно: Принеси-но води!'},
+ {t:'edit',q:'Запишіть правильно.',w:'ні-з-ким, ні чого',a:['ні з ким нічого'],h:'З прийменником — окремо, без нього — разом.',e:'Правильно: ні з ким, нічого.'}
+ ]},
+
+{id:'interj',name:'Вигук',place:'Вулкан Емоцій',emoji:'🌋',c:'#f43f5e',c2:'#be123c',
+ badge:{e:'🌋',n:'Дослідник вулкана'},
+ legend:'Вулкан Емоцій. Вигук — особлива частина мови: він виражає почуття й волевиявлення, не називаючи їх. Дослідіть групи вигуків, їхній правопис, розділові знаки та випадки, коли вигук переходить в іншу частину мови.',
+ theory:[
+ {i:'🔥',t:'Що таке вигук',h:`<p><b>Вигук</b> — особлива частина мови, що виражає почуття та волевиявлення мовця, не називаючи їх: <span class="ex"><u>Ой</u> у лузі червона калина похилилася… (С. Чарнецький). За смужкою води здригнувся туман — і ревнуло: — <u>Слава</u>!!! (Олесь Гончар).</span></p>
+<div class="rule">Вигуки <b>не мають лексичного значення</b>, <b>не змінюються</b>, <b>не є членами речення</b>. Їх не відносять ні до самостійних, ні до службових частин мови.</div>
+<p>Вигуки вживаємо в розмовному, художньому, іноді в публіцистичному стилях.</p>`},
+ {i:'🎭',t:'Групи вигуків за значенням',h:`<div class="tbl"><table><tr><th>Група</th><th>Що виражають</th><th>Приклади</th></tr>
+<tr><td><b>Емоційні</b></td><td>почуття й переживання мовця, його ставлення до дійсності</td><td class="ex">о, ой, ех, овва, жах, ого, от тобі й на</td></tr>
+<tr><td><b>Спонукальні</b></td><td>спонукання до дії</td><td class="ex">гей, цить, марш, нумо, агов, алло, годі</td></tr>
+<tr><td><b>Слова етикету</b></td><td>привітання, подяку, вибачення, прохання, прощання</td><td class="ex">доброго ранку, добридень, привіт, дякую, вибачте, будь ласка</td></tr>
+<tr><td><b>Звуконаслідувальні слова</b></td><td>відтворюють звуки живої та неживої природи</td><td class="ex">гав-гав, му-у-у, ку-ку, кукуріку, тьох-тьох</td></tr></table></div>`},
+ {i:'🌱',t:'За походженням',h:`<div class="tbl"><table><tr><th>Непохідні</th><th>Похідні</th></tr>
+<tr><td>утворені давно з окремих звуків:<br><span class="ex">О! Ой! Ох! Ага! Ей! Ба! Ух!</span></td><td>утворені від інших частин мови:<br><span class="ex">Ой лишенько! Жах! Боже! Прощавайте! Будь ласка!</span></td></tr></table></div>`},
+ {i:'✍️',t:'Правопис вигуків',h:`<div class="pairs">
+<div class="pair"><b>ЧЕРЕЗ ДЕФІС</b> — повторювані або протяжні звуки:<br><span class="ex">ну-ну, ой-ой, о-го-го, киць-киць, му-у-у, тук-тук, тьох-тьох, курли-курли, ох-хо-хо</span>; а також <span class="ex">їй-богу, їй-бо, їй-право</span></div>
+<div class="pair"><b>РАЗОМ</b> — без повторів і протяжності:<br><span class="ex">леле, лелечко, цитьте, овва, кукуріку, кудкудах, бух, бабах, агов, алло, добридень</span>; а також <span class="ex">ану, анумо, ануте</span></div>
+<div class="pair"><b>ОКРЕМО</b> — похідні вигуки та формули етикету:<br><span class="ex">добрий день, на добраніч, до побачення, от тобі й на, оце так, на все добре, будь ласка, цур йому</span></div></div>`},
+ {i:'❗',t:'Розділові знаки',h:`<div class="rule">Вигук відокремлюється <b>комою</b> або <b>знаком оклику</b>: <span class="ex">Ой, як гарно! Ох! Сумно мені. Ех, які були часи!</span></div>
+<div class="tip">Не відокремлюємо <b>о, ой</b>, якщо вони інтонаційно тісно пов'язані зі звертанням або вжиті для підсилення (виконують роль часток): <span class="ex">О юносте моя! (В. Сосюра). Ой летіли дикі гуси… (нар. тв.)</span></div>`},
+ {i:'🔄',t:'Перехід вигуків в інші частини мови',h:`<p><b>Перехід однієї частини мови в іншу</b> — спосіб словотвору, за якого слово змінює свої синтаксичні функції і морфологічні ознаки.</p>
+<div class="rule">Вигук може виступати в ролі інших частин мови:<br><span class="ex">Не кажи «<u>гоп</u>», поки не перескочиш.</span> (у ролі іменника)<br><span class="ex">Заплакала дівчина — та й <u>бух</u> йому в ноги.</span> (у ролі дієслова)<br><span class="ex">Насмішкувате «<u>ха-ха</u>» почулося в кутку кімнати.</span> (у ролі іменника)</div>
+<p>Такі вигуки <b>не відділяються</b> розділовими знаками, а звуконаслідувальні слова в реченні зазвичай беруться в лапки.</p>`}
+ ],
+ practice:[
+ {t:'multi',q:'Визначте групу вигуку за значенням (із презентації).',opts:['емоційний','спонукальний','етикетний','звуконаслідувальний'],it:[['добридень',2],['гей',1],['ах',0],['ох',0],['жу-жу',3],['ку-ку',3],['цить',1],['дякую',2],['овва',0],['агов',1]],h:'Почуття? Наказ? Ввічливість? Звук?',e:'Емоційні: ах, ох, овва. Спонукальні: гей, цить, агов. Етикет: добридень, дякую. Звуконаслідувальні: жу-жу, ку-ку.'},
+ {t:'multi',q:'Похідний чи непохідний вигук?',opts:['непохідний','похідний'],it:[['О!',0],['Ой лишенько!',1],['Ага!',0],['Боже!',1],['Ух!',0],['Будь ласка!',1],['Жах!',1],['Ей!',0]],h:'Чи можна знайти в слові «рідну» частину мови (іменник, дієслово)?',e:'Непохідні — з окремих звуків: о, ага, ух, ей. Похідні — від іменників і дієслів: лишенько, Боже, будь ласка, жах.'},
+ {t:'multi',q:'Як пишемо вигук? (словникова робота з презентації)',opts:['разом','через дефіс','окремо'],it:[['а/гов',0],['ай/ай/ай',1],['ляп/ляп',1],['ов/ва',0],['добри/день',0],['їй/богу',1],['ку/ку/рі/ку',0],['цур/йому',2]],h:'Повтор — дефіс; формула з кількох слів — окремо; решта — разом.',e:'агов, ай-ай-ай, ляп-ляп, овва, добридень, їй-богу, кукуріку, цур йому.'},
+ {t:'multi',q:'Як пишемо вигук? (продовження)',opts:['разом','через дефіс','окремо'],it:[['куд/ку/дах',0],['ба/бах',0],['ле/ле',0],['ал/ло',0],['от/тобі/й/на',2],['о/го/го',1],['му/у/у',1],['а/ну',0],['на/добраніч',2]],h:'Протяжні звуки (му-у-у) — через дефіс.',e:'кудкудах, бабах, леле, алло, от тобі й на, о-го-го, му-у-у, ану, на добраніч.'},
+ {t:'multi',q:'Вигук чи вжито в ролі іншої частини мови?',opts:['вигук','в ролі іншої частини мови'],it:[['ОЙ, як гарно!',0],['Не кажи «ГОП», поки не перескочиш.',1],['Та й БУХ йому в ноги.',1],['Насмішкувате «ХА-ХА» почулося в кутку.',1],['ОХ, і втомився ж я!',0],['ГЕЙ, хто там?',0]],h:'Чи є слово членом речення? Чи можна замінити його іменником / дієсловом?',e:'«Гоп», «ха-ха» — у ролі іменників (додаток, підмет); «бух» = впав (присудок). Ой, ох, гей — справжні вигуки.'},
+ {t:'multi',q:'Чи потрібна кома після вигуку?',opts:['потрібна кома','без коми'],it:[['Ой_ як болить!',0],['О_ земле рідна!',1],['Ах_ яка краса!',0],['Ой_ летіли дикі гуси…',1],['Агов_ люди!',0],['Ех_ молодість!',0]],h:'О та ой перед звертанням або для підсилення не відокремлюємо.',e:'Кома: Ой, як болить; Ах, яка краса; Агов, люди; Ех, молодість. Без коми: О земле рідна! Ой летіли дикі гуси.'}
+ ],
+ test:[
+ {t:'mc',q:'Вигук виділено у варіанті',o:['БУВАЙ ЗДОРОВ, Орлюче! Кланяйся від нас своєму дому.','ОНДЕ балочка весела, в ній хороші, красні села.','ХАЙ шумить єдиним світлим шумом синій Дніпр і срібноводна Вісла.','Ви ЧУЄТЕ, скільки вогню в нашій мові!'],a:0,h:'Шукай формулу мовного етикету (прощання).',e:'«Бувай здоров» — етикетний вигук (прощання). Онде — вказівна частка, хай — частка, чуєте — дієслово.'},
+ {t:'mc',q:'Звуконаслідувальні слова подано в рядку',o:['ой, ах, ох','гей, цить, геть','кукуріку, гав-гав, тьох-тьох','дякую, вибачте, привіт','овва, леле, жах'],a:2,h:'Хто так говорить? Тварини і птахи!',e:'Кукуріку, гав-гав, тьох-тьох відтворюють звуки природи.'},
+ {t:'mc',q:'Через дефіс треба писати всі вигуки в рядку',o:['їй/богу, ой/ой/ой, тук/тук','а/гов, ов/ва, ле/ле','на/добраніч, до/побачення','ба/бах, куд/ку/дах','цур/йому, от/тобі/й/на'],a:0,h:'Повтори та «їй-…».',e:'Їй-богу, ой-ой-ой, тук-тук. Б, Г — разом; В, Д — окремо.'},
+ {t:'mc',q:'Разом треба писати всі вигуки в рядку',o:['а/ну/мо, ку/ку/рі/ку, ал/ло','їй/право, ну/ну','от/тобі/й/на, ой/лишенько','му/у/у, дз/з/з','бу/ух, ня/а/ав'],a:0,h:'Немає повторів і протяжних звуків.',e:'Анумо, кукуріку, алло — разом.'},
+ {t:'mc',q:'Вигук ужито в ролі іншої частини мови в реченні',o:['Ох, і важко ж нам!','Агов, де ви?','Почулося гучне «ура».','Гей, пливіть сюди!','Ой, як холодно!'],a:2,h:'У якому реченні вигук є підметом?',e:'«Почулося (що?) ура» — вигук у ролі іменника, підмет; узятий у лапки й не відокремлений.'},
+ {t:'mc',q:'Розділові знаки правильно поставлено в реченні',o:['О, рідна земле!','Ой, у лузі червона калина…','Ех, які ж були часи!','Ой, летіли дикі гуси.','Ах як тут гарно!'],a:2,h:'О / ой при звертанні й підсиленні — без коми; інші вигуки — з комою.',e:'«Ех, які ж були часи!» — правильно. А, Б, Г — зайві коми; Д — пропущено кому після «Ах».'},
+ {t:'mc',q:'Вигуком є виділене слово в реченні',o:['ТАК, я погоджуюся.','ОВВА, яка новина!','ХАЙ буде світло!','О п\'ятій годині почнеться урок.','ОСЬ і зима.'],a:1,h:'Яке слово виражає здивування?',e:'«Овва» — емоційний вигук. Так, хай, ось — частки; «о» перед числівником — прийменник.'},
+ {t:'mc',q:'Спонукальні вигуки подано в рядку',o:['цить, нумо, агов','ох, ах, ой','дякую, привіт, вибачте','бух, трах, бабах','овва, леле, ого'],a:0,h:'Ці вигуки кличуть до дії.',e:'Цить (замовкни), нумо (давайте), агов (відгукніться) — спонукальні.'},
+ {t:'mc',q:'Вигук НЕ треба відокремлювати комою в реченні',o:['Ох_ і натомилася я.','Ой_ як гарно!','О_ юносте моя!','Ах_ яка краса!','Гей_ хлопці!'],a:2,h:'«О» перед звертанням.',e:'«О юносте моя!» — «о» тісно пов\'язане зі звертанням, комою не відокремлюємо.'},
+ {t:'mc',q:'Окремо треба писати вигук у рядку',o:['добри/день','до/побачення','а/нумо','ле/лечко','ал/ло'],a:1,h:'Формула етикету з кількох слів.',e:'«До побачення» — окремо. Добридень, анумо, лелечко, алло — разом.'}
+ ],
+ find:[
+ {t:'find',q:'Клацніть на вигук із помилкою.',s:'{Агов}, друзі! {Ой ой ой}, як гарно тут, {ось} і сонце!',a:[1],h:'Повтор звуків.',e:'Правильно: «Ой-ой-ой» — через дефіс.'},
+ {t:'find',q:'Клацніть на вигук із помилкою.',s:'{Їй богу}, я не винен! {Ох}, як прикро! {Леле}, що ж робити?',a:[0],h:'їй-…',e:'Правильно: «Їй-богу» — через дефіс.'},
+ {t:'find',q:'Клацніть на вигук із помилкою.',s:'{Кукуріку}! — заспівав півень, а курка відповіла: «{Куд-ку-дах}!», а пес гавкнув: «{Гав-гав}!»',a:[1],h:'Чи є в цьому слові повтор?',e:'Правильно: «кудкудах» — разом, бо немає повторення однакових складів.'},
+ {t:'find',q:'Клацніть на фрагмент із пунктуаційною помилкою.',s:'{Ах яка} краса! {О земле} моя рідна! {Ой, як} холодно!',a:[0],h:'Після якого вигуку бракує коми?',e:'Правильно: «Ах, яка краса!» «О земле» — без коми (звертання), «Ой, як холодно» — правильно.'},
+ {t:'find',q:'Клацніть на фрагмент із помилкою.',s:'{До побачення}! {Добраніч}! {Будь-ласка}, заходьте!',a:[2],h:'Формула ввічливості з двох слів.',e:'Правильно: «будь ласка» — окремо, без дефіса.'},
+ {t:'find',q:'Клацніть на вигук із помилкою.',s:'{А ну мо}, хлопці, до роботи! {Гей}, не лінуйтеся! {Цить}, не галасуйте.',a:[0],h:'ану, анумо, ануте…',e:'Правильно: «Анумо» — разом.'}
+ ],
+ edit:[
+ {t:'edit',q:'Запишіть правильно.',w:'ой ой ой, ку-ку-рі-ку',a:['ой-ой-ой кукуріку'],h:'Повтор — дефіс; кукуріку — без повтору.',e:'Правильно: ой-ой-ой, кукуріку.'},
+ {t:'edit',q:'Поставте розділовий знак правильно.',w:'Ах як тут гарно!',a:['ах, як тут гарно'],kp:true,h:'Після вигуку — кома.',e:'Правильно: Ах, як тут гарно!'},
+ {t:'edit',q:'Виправте пунктуаційну помилку.',w:'О, земле рідна!',a:['о земле рідна'],kp:true,h:'«О» перед звертанням не відокремлюємо.',e:'Правильно: О земле рідна!'},
+ {t:'edit',q:'Запишіть правильно.',w:'їй богу, на-добраніч, до-побачення',a:['їй-богу на добраніч до побачення'],h:'їй- — дефіс; формули етикету — окремо.',e:'Правильно: їй-богу, на добраніч, до побачення.'},
+ {t:'edit',q:'Запишіть правильно.',w:'а-гов, ов-ва, ал-ло',a:['агов овва алло'],h:'Без повторів — разом.',e:'Правильно: агов, овва, алло.'},
+ {t:'edit',q:'Запишіть правильно.',w:'му у у, дз з з',a:['му-у-у дз-з-з'],h:'Протяжні звуки — дефіс.',e:'Правильно: му-у-у, дз-з-з.'}
+ ]},
+
+{id:'gen',name:'Узагальнення',place:'Маяк Узагальнення',emoji:'🗼',c:'#eab308',c2:'#854d0e',
+ badge:{e:'🗼',n:'Доглядач маяка'},
+ legend:'Маяк Узагальнення. Тут зводимо все разом: слова-омоніми («що», «то», «о», «навколо») належать до різних частин мови залежно від контексту. Уміння їх розрізняти — ключ до завдань НМТ на морфологію. Після маяка — генеральна репетиція.',
+ theory:[
+ {i:'📊',t:'Порівняльна таблиця',h:`<div class="tbl"><table><tr><th>Частина мови</th><th>Що робить</th><th>Член речення?</th><th>Приклади</th></tr>
+<tr><td><b>Прийменник</b></td><td>виражає залежність іменника, числівника, займенника</td><td>ні (входить до складу члена речення)</td><td class="ex">біля, з-під, згідно з</td></tr>
+<tr><td><b>Сполучник</b></td><td>поєднує однорідні члени й частини речення</td><td>ні</td><td class="ex">і, але, бо, щоб, тому що</td></tr>
+<tr><td><b>Частка</b></td><td>додає відтінки значень, творить слова і форми</td><td>ні</td><td class="ex">не, хай, би, лише, -небудь</td></tr>
+<tr><td><b>Вигук</b> (особлива)</td><td>виражає почуття, волю, не називаючи їх</td><td>ні</td><td class="ex">ой, гей, ку-ку, дякую</td></tr></table></div>
+<div class="rule">Прийменник, сполучник і частка — <b>службові</b> частини мови. Вигук — <b>особлива</b> частина мови.</div>`},
+ {i:'🧠',t:'Алгоритм: як визначити частину мови',h:`<ol>
+<li>Чи можна поставити до слова питання? Якщо <b>так</b> — це самостійна частина мови (прислівник, займенник…).</li>
+<li>Чи стоїть слово перед іменником / займенником і пов'язує його з іншим словом? → <b>прийменник</b>.</li>
+<li>Чи з'єднує слово однорідні члени або частини складного речення? → <b>сполучник</b>.</li>
+<li>Чи додає слово відтінок (заперечення, питання, підсилення) або творить форму? → <b>частка</b>.</li>
+<li>Чи виражає слово почуття, спонукання, звук або етикет? → <b>вигук</b>.</li></ol>`},
+ {i:'🦎',t:'Слова-хамелеони',h:`<div class="tbl"><table><tr><th>Слово</th><th>Приклад</th><th>Частина мови</th></tr>
+<tr><td rowspan="3"><b>що</b></td><td class="ex">Знаю, <u>що</u> прийде.</td><td>сполучник</td></tr>
+<tr><td class="ex">Дім, <u>що</u> на горі.</td><td>займенник (сполучне слово)</td></tr>
+<tr><td class="ex"><u>Що</u> за ніч!</td><td>частка</td></tr>
+<tr><td rowspan="3"><b>то</b></td><td class="ex"><u>То</u> дощ, <u>то</u> сніг.</td><td>сполучник</td></tr>
+<tr><td class="ex"><u>То</u> була осінь.</td><td>займенник</td></tr>
+<tr><td class="ex">Хто <u>то</u> прийшов?</td><td>частка</td></tr>
+<tr><td rowspan="2"><b>о</b></td><td class="ex"><u>О</u> п'ятій годині.</td><td>прийменник</td></tr>
+<tr><td class="ex"><u>О</u> земле моя!</td><td>вигук</td></tr>
+<tr><td rowspan="2"><b>бо</b></td><td class="ex">Не йду, <u>бо</u> дощ.</td><td>сполучник</td></tr>
+<tr><td class="ex">Співай-<u>бо</u>!</td><td>частка</td></tr>
+<tr><td rowspan="2"><b>навколо</b></td><td class="ex"><u>Навколо</u> озера.</td><td>прийменник</td></tr>
+<tr><td class="ex">Озирнувся <u>навколо</u>.</td><td>прислівник</td></tr></table></div>`},
+ {i:'⚖️',t:'Разом чи окремо: шпаргалка',h:`<div class="pairs">
+<div class="pair"><b>зате / за те</b><br><span class="ex">Втомився, зате радий. — Дякую за те, що прийшов.</span></div>
+<div class="pair"><b>проте / про те</b><br><span class="ex">Утомився, проте працював. — Розкажи про те, що бачив.</span></div>
+<div class="pair"><b>щоб / що б</b><br><span class="ex">Прийшов, щоб допомогти. — Що б ти не робив…</span></div>
+<div class="pair"><b>якби / як би</b><br><span class="ex">Якби знав, прийшов би. — Як би я хотів!</span></div>
+<div class="pair"><b>тож / то ж</b><br><span class="ex">Хмари, тож буде дощ. — То ж були дні!</span></div>
+<div class="pair"><b>ніхто / ні з ким</b><br><span class="ex">Ніхто не прийшов. — Ні з ким не говорив.</span></div></div>`},
+ {i:'🏆',t:'ТОП-помилок культури мовлення',h:`<div class="tbl"><table><tr><th>❌</th><th>✅</th></tr>
+<tr><td class="wrong">згідно наказу</td><td class="right">згідно з наказом</td></tr>
+<tr><td class="wrong">не дивлячись на холод</td><td class="right">незважаючи на холод</td></tr>
+<tr><td class="wrong">завдяки хворобі</td><td class="right">через хворобу</td></tr>
+<tr><td class="wrong">на протязі року</td><td class="right">протягом року</td></tr>
+<tr><td class="wrong">лекція по історії</td><td class="right">лекція з історії</td></tr>
+<tr><td class="wrong">вищий, чим я</td><td class="right">вищий, ніж я</td></tr>
+<tr><td class="wrong">так як (причина)</td><td class="right">оскільки, бо</td></tr>
+<tr><td class="wrong">будь-ласка</td><td class="right">будь ласка</td></tr></table></div>`}
+ ],
+ practice:[
+ {t:'multi',q:'Визначте частину мови виділеного слова.',opts:['прийменник','сполучник','частка','вигук'],it:[['БІЛЯ хати',0],['сонце І вітер',1],['ХАЙ живе!',2],['ОЙ, як гарно!',3],['Співай-БО!',2],['Не йду, БО дощ.',1],['О п\'ятій годині',0],['О, ти вже тут!',3]],h:'Скористайся алгоритмом: що робить слово в реченні?',e:'Біля, о (п\'ятій) — прийменники; і, бо (причина) — сполучники; хай, -бо — частки; ой, о (емоція) — вигуки.'},
+ {t:'multi',q:'Якою частиною мови є ЩО?',opts:['частка','сполучник','займенник'],it:[['ЩО за ніч!',0],['Знаю, ЩО прийде.',1],['Дім, ЩО на горі.',2],['ЩО ти робиш?',2],['Так холодно, ЩО руки мерзнуть.',1]],h:'Спробуй замінити «що» на «який» або поставити на нього наголос.',e:'Частка — у вигуку «що за…». Сполучник — не член речення (знаю, що прийде; так холодно, що…). Займенник — член речення (що = який; що робиш?).'},
+ {t:'multi',q:'Разом чи окремо?',opts:['разом','окремо'],it:[['Я не прийшов, (за те) подзвонив.',0],['Дякую (за те), що прийшов.',1],['Утомився, (про те) працював.',0],['Розкажи (про те), що бачив.',1],['(Як би) я хотів побачити море!',1],['(Як би) знав, то прийшов би.',0],['(Що б) ти не робив…',1],['Прийшов, (що б) допомогти.',0]],h:'Сполучник можна замінити: зате/проте → але, якби → коли б, щоб → для того щоб.',e:'Разом: зате, проте, якби, щоб (сполучники). Окремо: за те, про те (прийменник + займенник), як би (прислівник + частка), що б (займенник + частка).'},
+ {t:'match',q:'З\'ясуйте, якими частинами мови є виділені слова (із презентації). «Дика груша (1)облита білим молоком, і в тому пахучому молоці, (2)що (3)стиха піниться, бджоли (4)неначе киплять.»',l:['облита','що','стиха','неначе'],r:['займенник','дієприкметник','прислівник','сполучник','частка'],a:[1,0,2,4],h:'«Що» = «яке»; «неначе» тут не з\'єднує частини речення.',e:'1 — Б (дієприкметник), 2 — А (займенник: що = яке), 3 — В (прислівник: як?), 4 — Д (порівняльна частка, бо не з\'єднує частин речення).'}
+ ],
+ test:[
+ {t:'mc',q:'Службові частини мови подано в рядку',o:['біля, щоб, хай','ой, біля, швидко','він, і, лише','гей, але, де','ах, бо, ніхто'],a:0,h:'Шукай рядок без займенників, прислівників і вигуків.',e:'Біля — прийменник, щоб — сполучник, хай — частка. В інших рядках є прислівник (швидко, де), займенник (він, ніхто) або вигук (ой, гей, ах).'},
+ {t:'mc',q:'Членом речення НЕ може бути',o:['іменник','прислівник','частка','займенник'],a:2,h:'Яка частина мови не має лексичного значення?',e:'Частка — службова частина мови, не має лексичного значення, членом речення не буває.'},
+ {t:'mc',q:'Усі слова є прийменниками в рядку',o:['через, завдяки, біля','через, бо, біля','навколо, і, до','ой, по, на','хай, від, до'],a:0,h:'У рядку не має бути сполучників, вигуків, часток.',e:'Через, завдяки, біля — прийменники. В інших: бо, і — сполучники; ой — вигук; хай — частка.'},
+ {t:'mc',q:'Виділене слово є сполучником у реченні',o:['Дякую ЗА ТЕ, що прийшов.','Сонце пекло, ЗАТЕ вітер освіжав.','ЩО за дивна пісня!','ОЙ, як гарно!','ХАЙ буде мир.'],a:1,h:'Яке слово можна замінити на «але»?',e:'«Зате» = «але» — протиставний сполучник. А — прийменник + займенник; В, Д — частки; Г — вигук.'},
+ {t:'mc',q:'Частку вжито в реченні',o:['Іде дощ, і сонце світить.','Хіба ти не знав?','Ми пішли до лісу.','Ах, яка краса!','Сестра та брат пішли гуляти.'],a:1,h:'Знайди питальне слово, яке не є займенником.',e:'«Хіба» — питальна частка. І, та — сполучники; до — прийменник; ах — вигук.'},
+ {t:'mc',q:'Слово «навколо» є прийменником у реченні',o:['Навколо тиша.','Він озирнувся навколо.','Навколо озера росли верби.','Усе навколо змінилося.','Діти стояли навколо.'],a:2,h:'Після прийменника йде іменник.',e:'«Навколо озера» — прийменник з іменником у родовому відмінку. В інших реченнях — прислівник (де?).'},
+ {t:'mc',q:'Слово «то» є сполучником у реченні',o:['То була найкраща осінь.','То дощ, то сніг.','Хто то прийшов?','Якось-то буде.','Що то за пісня?'],a:1,h:'Повторюваний розділовий сполучник.',e:'«То… то» — повторюваний розділовий сполучник. А — займенник; В, Г, Д — частки.'},
+ {t:'mc',q:'Правильно написано всі слова в рядку',o:['з-під, хто-небудь, їй-богу','з під, хто небудь, їй-богу','зпід, хтонебудь, їйбогу','з-під, хто небудь, їй богу','із під, хто-небудь, їй-богу'],a:0,h:'Усі три слова — через дефіс.',e:'З-під (прийменник), хто-небудь (частка -небудь), їй-богу (вигук) — через дефіс.'},
+ {t:'mc',q:'Помилку допущено в реченні',o:['Згідно з наказом нараду перенесено.','Відповідно до плану ми працюємо.','Завдяки сумлінній праці ми перемогли.','Він вищий, ніж брат.','Не дивлячись на холод, ми купалися.'],a:4,h:'Шукай дієприслівник замість прийменника.',e:'Правильно: «Незважаючи на холод…» або «Попри холод…».'}
+ ],
+ find:[
+ {t:'find',q:'Клацніть на слово з помилкою.',s:'Ми втомилися, {за те} побачили море, {ой}, яке воно гарне {й} неосяжне!',a:[0],h:'«за те» = «але»?',e:'Правильно: «зате побачили море» — сполучник, разом.'},
+ {t:'find',q:'Клацніть на фрагмент із помилкою.',s:'{Згідно наказу} директора {з-поміж} учнів обрали найкращих, {щоб} нагородити їх.',a:[0],h:'Згідно з чим?',e:'Правильно: «Згідно з наказом директора…».'},
+ {t:'find',q:'Клацніть на фрагмент із помилкою.',s:'{Невже} ти {не знав}, {що} концерт перенесли, {не дивлячись на} оголошення?',a:[3],h:'Допустовий прийменник…',e:'Правильно: «незважаючи на оголошення».'},
+ {t:'find',q:'Клацніть на слово з помилкою.',s:'{Ой-ой-ой}, {дехто} {ні-з-ким} не хоче дружити!',a:[2],h:'Частка ні з прийменником.',e:'Правильно: «ні з ким» — окремо.'},
+ {t:'find',q:'Клацніть на слово з помилкою.',s:'Вона співала гарніше, {чим} сестра, {бо} щодня тренувалася {й} мріяла про сцену.',a:[0],h:'Порівняння.',e:'Правильно: «гарніше, ніж сестра» або «гарніше за сестру».'}
+ ],
+ edit:[
+ {t:'edit',q:'Відредагуйте речення.',w:'Не дивлячись на втому, ми працювали.',a:['незважаючи на втому ми працювали','попри втому ми працювали'],h:'Незважаючи на / попри.',e:'Правильно: Незважаючи на втому, ми працювали.'},
+ {t:'edit',q:'Відредагуйте сполуку.',w:'згідно наказу',a:['згідно з наказом','згідно із наказом'],h:'з + орудний відмінок.',e:'Правильно: згідно з наказом.'},
+ {t:'edit',q:'Виправте написання.',w:'Я не прийшов, за те подзвонив.',a:['я не прийшов зате подзвонив'],h:'= але.',e:'Правильно: Я не прийшов, зате подзвонив.'},
+ {t:'edit',q:'Виправте написання.',w:'Що-б ти не робив, роби сумлінно.',a:['що б ти не робив роби сумлінно'],h:'Займенник + частка.',e:'Правильно: Що б ти не робив, роби сумлінно.'},
+ {t:'edit',q:'Виправте написання.',w:'Принеси но води, будь-ласка.',a:['принеси-но води будь ласка'],h:'-но — дефіс; будь ласка — окремо.',e:'Правильно: Принеси-но води, будь ласка.'},
+ {t:'edit',q:'Відредагуйте речення.',w:'Він вищий чим я.',a:['він вищий ніж я','він вищий за мене','він вищий від мене'],h:'У порівнянні — «ніж».',e:'Правильно: Він вищий, ніж я (вищий за мене).'}
+ ]}
+];
+const SECTIONS=[['theory','📜','Теорія'],['practice','🛠️','Практика'],['test','📝','Тести НМТ'],['find','🔍','Знайди помилку'],['edit','✏️','Редагування']];
+const RANKS=[[0,'Стажер','📓'],[150,'Дослідник','🔎'],[400,'Аналітик','🧭'],[750,'Експерт','🎓'],[1100,'Керівник експедиції','⚓'],[1450,'Магістр Слова','🏛️']];
+const ACH=[
+ ['first','✅','Перший результат','Перша правильна відповідь'],
+ ['streak5','🎯','Точність','5 правильних поспіль з першої спроби'],
+ ['streak10','🔥','Бездоганна серія','10 правильних поспіль з першої спроби'],
+ ['scrolls','📚','Теоретик','Опрацьовано всі розділи теорії'],
+ ['pearls500','💠','Колекція','Зібрано 500 перлин'],
+ ['badge_prep','🌉','Майстер мостів','Пройдено Острів Мостів'],
+ ['badge_conj','⛓️','Коваль ланцюгів','Пройдено Острів Ланцюгів'],
+ ['badge_part','💎','Хранитель самоцвітів','Пройдено Долину Самоцвітів'],
+ ['badge_interj','🌋','Дослідник вулкана','Пройдено Вулкан Емоцій'],
+ ['badge_gen','🗼','Доглядач маяка','Пройдено Маяк Узагальнення'],
+ ['keys','🔑','Повний доступ','Зібрано 4 ключі доступу'],
+ ['chaos','🏆','Сертифікований експерт','Генеральну репетицію складено (від 60 %)']
+];
+
+/* =====================================================================
+   СТАН
+   ===================================================================== */
+const LS='sluzhbovi_slova_v1';
+let S={pearls:0,ans:{},ach:[],streak:0,seen:{},name:'',best:0};
+try{const r=localStorage.getItem(LS);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+const ST=id=>STATIONS.find(s=>s.id===id);
+function qid(st,sec,i){return st+'.'+sec+'.'+i}
+function stationQs(st){const s=ST(st);let n=0;['practice','test','find','edit'].forEach(k=>n+=s[k].length);return n}
+function stationAnswered(st){return Object.keys(S.ans).filter(k=>k.startsWith(st+'.')).length}
+function stationGood(st){return Object.keys(S.ans).filter(k=>k.startsWith(st+'.')&&S.ans[k]>=1).length}
+function stationDone(st){return stationAnswered(st)>=stationQs(st)}
+function allKeys(){return ['prep','conj','part','interj'].every(stationDone)}
+function rankOf(p){let r=RANKS[0];RANKS.forEach(x=>{if(p>=x[0])r=x});return r}
+function nextRank(p){return RANKS.find(x=>x[0]>p)}
+
+function addPearls(n){if(!n)return;S.pearls+=n;save();updHeader(true)}
+function updHeader(b){document.getElementById('pearls').textContent=S.pearls;const r=rankOf(S.pearls);document.getElementById('rankName').textContent=r[2]+' '+r[1];document.getElementById('awCount').textContent=S.ach.length;
+ if(b){const c=document.getElementById('chipPearls');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}}
+function grant(id){if(S.ach.includes(id))return;S.ach.push(id);save();const a=ACH.find(x=>x[0]===id);toast(a[1],'Нова нагорода!',a[2]+' — '+a[3]);confetti();updHeader()}
+function checkAch(){
+ if(S.pearls>=500)grant('pearls500');
+ STATIONS.forEach(s=>{if(stationDone(s.id)&&stationGood(s.id)/stationQs(s.id)>=.7)grant('badge_'+s.id)});
+ if(allKeys())grant('keys');
+ const total=STATIONS.reduce((n,s)=>n+s.theory.length,0);if(Object.keys(S.seen).length>=total)grant('scrolls');
+ const oldRank=S._rank;const r=rankOf(S.pearls)[1];if(oldRank&&oldRank!==r){toast(rankOf(S.pearls)[2],'Новий статус','Ваш статус: '+r);confetti()}S._rank=r;save();
+}
+function toast(e,t,m){const d=document.createElement('div');d.className='toast';d.innerHTML=`<span class="e">${e}</span><div><b>${t}</b><br><span style="opacity:.85">${m}</span></div>`;document.getElementById('toasts').appendChild(d);setTimeout(()=>{d.style.transition='opacity .4s';d.style.opacity='0';setTimeout(()=>d.remove(),400)},3800)}
+
+/* конфеті */
+const cv=document.getElementById('confetti'),cx=cv.getContext('2d');let parts=[],anim=null;
+function confetti(){cv.width=innerWidth;cv.height=innerHeight;const cols=['#f43f5e','#f59e0b','#22c55e','#0ea5e9','#8b5cf6','#fde047'];
+ for(let i=0;i<120;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*12-4,r:Math.random()*6+4,c:cols[i%6],a:Math.random()*6,l:90+Math.random()*40});
+ if(!anim)loop()}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.vx*=.99;p.a+=.2;p.l--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});parts=parts.filter(p=>p.l>0&&p.y<cv.height+20);
+ if(parts.length)anim=requestAnimationFrame(loop);else{anim=null;cx.clearRect(0,0,cv.width,cv.height)}}
+
+/* =====================================================================
+   НАВІГАЦІЯ
+   ===================================================================== */
+function go(h){if(location.hash===h)render();else location.hash=h}
+window.addEventListener('hashchange',render);
+const app=document.getElementById('app');
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+let QS={}; // поточний стан питання
+
+function render(){
+ const h=location.hash||'#home';const p=h.slice(1).split('/');
+ if(p[0]==='st'&&ST(p[1]))renderStation(p[1],p[2]||'theory',+(p[3]||0));
+ else if(p[0]==='awards')renderAwards();
+ else if(p[0]==='battle')renderBattle();
+ else renderHome();
+ updHeader();window.scrollTo({top:0,behavior:'instant'in window?'instant':'auto'});
+}
+
+/* ---------- ГОЛОВНА ---------- */
+function renderHome(){
+ const r=rankOf(S.pearls),nr=nextRank(S.pearls);const pct=nr?Math.round((S.pearls-r[0])/(nr[0]-r[0])*100):100;
+ app.innerHTML=`
+ <section class="hero">
+  <div class="story">
+   <h1>Експедиція «Архіпелаг Службових Слів»</h1>
+   <p>Службові слова непомітні, але саме вони визначають, чи буде текст точним. Один хибний прийменник — і «згідно закону» видає кальку; одна неправильно написана частка — і «будь-ласка» коштує бал на НМТ.</p>
+   <p>Дослідницьке судно «Граматика» вирушає до архіпелагу, де мову поступово руйнує <b>Ентропія</b> — накопичений мовний шум: кальки, суржикові конструкції, орфографічні збої. <i>«Зошит по географії», «не дивлячись на дощ», «так як було пізно»</i> — це її сліди в реальних текстах.</p>
+   <p>Ваша роль — <b>лінгвіст-аналітик</b> експедиції. Дослідіть чотири острови, на кожному зберіть доказову базу: теорію, практику, тести у форматі НМТ, пошук і виправлення помилок. Чотири <b>ключі доступу</b> відкривають <b>Маяк Узагальнення</b>, а за ним — <b>генеральну репетицію</b>: 15 тестових завдань у режимі, наближеному до іспиту.</p>
+   <div class="owlrow">${owl(70)}<div class="bubble">Я — Граматика, наставниця експедиції. Якщо сумніваєтеся — візьміть «💡 Підказку». Після кожної відповіді я пояснюю правило: на НМТ важливо не вгадати, а знати, чому саме так.</div></div>
+  </div>
+  <div class="rankbox">
+   <h2>Ваш статус в експедиції</h2>
+   <div class="rankname">${r[2]} ${r[1]}</div>
+   <div class="bar"><i style="width:${pct}%"></i></div>
+   <div class="small" style="color:#e0f2fe">${nr?`До статусу «${nr[1]}»: ще ${nr[0]-S.pearls} перлин`:'Найвищий статус здобуто'}</div>
+   <div style="display:flex;align-items:center;gap:8px;font-weight:900;font-size:1.2em"><i class="pearl" style="width:20px;height:20px"></i> ${S.pearls} перлин</div>
+   <h2 style="margin-top:6px">Ключі доступу до маяка</h2>
+   <div class="keys">${['prep','conj','part','interj'].map(id=>`<div class="key ${stationDone(id)?'on':''}" title="${ST(id).place}">🔑</div>`).join('')}</div>
+   <button class="btn" style="--c:#facc15;color:#422006;margin-top:auto" onclick="go('#battle')">⚡ Генеральна репетиція НМТ</button>
+  </div>
+ </section>
+ <div class="mapwrap">${mapSVG()}</div>
+ <div class="grid">${STATIONS.map((s,i)=>{const a=stationAnswered(s.id),n=stationQs(s.id);return `
+  <button class="stcard" onclick="go('#st/${s.id}/theory')" style="--c:${s.c}">
+   <span class="ill">${SCENES[s.id]('c'+i)}</span>
+   <span class="body"><span class="place">Станція ${i+1} · ${s.place}</span><h3>${s.emoji} ${s.name}</h3>
+   <span class="small">${s.theory.length} сувоїв теорії · ${n} завдань</span>
+   <span class="prog" style="display:block"><i style="width:${Math.round(a/n*100)}%;background:${s.c}"></i></span>
+   <span class="small">Виконано: ${a}/${n} ${stationDone(s.id)&&s.id!=='gen'?'· 🔑 ключ здобуто':''}</span></span>
+  </button>`}).join('')}</div>
+ <div class="howto">
+  <h2>🗺️ Протокол експедиції</h2>
+  <ul>
+   <li>На кожному острові: <b>📜 Теорія</b> (сувої знань), <b>🛠️ Практика</b>, <b>📝 Тести НМТ</b>, <b>🔍 Знайди помилку</b>, <b>✏️ Редагування</b>.</li>
+   <li>Правильно з першої спроби без підказки — <b>10 перлин</b>; з підказкою або з другої спроби — <b>5</b>. Кожен новий сувій теорії — <b>+5</b>.</li>
+   <li>Помилка — не кінець: з'явиться підказка й друга спроба. Після кожної відповіді — пояснення правила.</li>
+   <li>Виконайте всі завдання острова — отримаєте <b>🔑 ключ доступу</b>; 70 % правильних — <b>значок острова</b>. Статуси: Стажер → Дослідник → Аналітик → Експерт → Керівник експедиції → Магістр Слова.</li>
+  </ul>
+  <p class="small">Прогрес зберігається в цьому браузері. <button class="btn ghost danger" id="rst" style="padding:6px 12px;margin-left:6px" onclick="resetAll(this)">Скинути прогрес</button></p>
+ </div>`;
+}
+function resetAll(b){if(!b.dataset.c){b.dataset.c=1;b.textContent='Точно? Натисни ще раз';setTimeout(()=>{b.dataset.c='';b.textContent='Скинути прогрес'},3000);return}
+ S={pearls:0,ans:{},ach:[],streak:0,seen:{},name:'',best:0};save();render()}
+
+/* ---------- СТАНЦІЯ ---------- */
+function renderStation(id,sec,idx){
+ const s=ST(id);const si=STATIONS.indexOf(s);
+ let tabs=SECTIONS.map(([k,ic,nm])=>{let cnt='';if(k!=='theory'){const n=s[k].length,d=s[k].filter((_,i)=>S.ans[qid(id,k,i)]!==undefined).length;cnt=`<span class="cnt">${d}/${n}</span>`}else{const d=s.theory.filter((_,i)=>S.seen[id+'.'+i]).length;cnt=`<span class="cnt">${d}/${s.theory.length}</span>`}
+  return `<button class="tab ${k===sec?'on':''}" style="${k===sec?`background:${s.c};border-color:${s.c}`:''}" onclick="go('#st/${id}/${k}')">${ic} ${nm}${cnt}</button>`}).join('');
+ app.innerHTML=`<div style="--c:${s.c};--c2:${s.c2}">
+ <button class="back" onclick="go('#home')">← Мапа</button>
+ <div class="stbanner">${SCENES[id]('b')}<div class="ttl"><h1>${s.emoji} ${s.name}</h1><p>Станція ${si+1} · ${s.place}</p></div></div>
+ <div class="tabs" role="tablist">${tabs}</div>
+ <div class="legend-line">${s.legend}</div>
+ <div id="sec"></div></div>`;
+ const box=document.getElementById('sec');
+ if(sec==='theory')renderTheory(s,box);
+ else renderQuiz(s,sec,Math.min(idx,s[sec].length),box);
+}
+function renderTheory(s,box){
+ box.innerHTML=s.theory.map((t,i)=>`<div class="scroll" id="sc${i}"><button onclick="toggleScroll('${s.id}',${i})" aria-expanded="false"><span class="ic" style="background:${s.c}22">${t.i}</span><span>${t.t}</span>${S.seen[s.id+'.'+i]?'<span class="seen">✓ прочитано</span>':'<span class="seen" style="color:#7c3aed">+5 <i class=pearl></i></span>'}<span class="chev">›</span></button><div class="inner">${t.h}</div></div>`).join('')+
+ `<div class="actions" style="justify-content:center"><button class="btn" onclick="go('#st/${s.id}/practice')">До практики 🛠️ →</button></div>`;
+}
+function toggleScroll(id,i){const el=document.getElementById('sc'+i);el.classList.toggle('open');el.querySelector('button').setAttribute('aria-expanded',el.classList.contains('open'));
+ if(!S.seen[id+'.'+i]){S.seen[id+'.'+i]=1;addPearls(5);const sn=el.querySelector('.seen');sn.textContent='✓ прочитано';sn.style.color='';checkAch()}}
+
+/* ---------- ВІКТОРИНА ---------- */
+const LET='АБВГДЕЄЖ';
+function renderQuiz(s,sec,idx,box,battle){
+ const list=battle?battle.list:s[sec];
+ if(!battle&&idx>=list.length){return renderSectionDone(s,sec,box)}
+ const q=battle?list[idx].q:list[idx];const id=battle?list[idx].id:qid(s.id,sec,idx);
+ QS={s,sec,idx,q,id,tries:0,hint:false,done:false,sel:null,battle};
+ const dots=battle?'':`<div class="dots">${list.map((_,i)=>{const st=S.ans[qid(s.id,sec,i)];return `<button class="dot ${i===idx?'cur':''} ${st!==undefined?'s'+st:''}" onclick="go('#st/${s.id}/${sec}/${i}')" aria-label="Завдання ${i+1}">${i+1}</button>`}).join('')}</div>`;
+ const prev=S.ans[id];
+ box.innerHTML=`<div class="qcard" style="--c:${(battle?'#7c3aed':s.c)}">
+  <div class="qtop"><span class="qnum">${battle?`Завдання ${idx+1} з ${list.length}`:`Завдання ${idx+1} з ${list.length}`}</span>${prev!==undefined&&!battle?`<span class="small">${prev===2?'✅ уже виконано бездоганно':prev===1?'🟡 виконано з підказкою':'🔴 була помилка — спробуй ще'}</span>`:''}${dots}</div>
+  <div class="qtext">${esc(q.q)}${q.t==='edit'?`<span class="sub">${q.kp?'Розділові знаки враховуються.':'Розділові знаки й регістр не враховуються.'}</span>`:''}</div>
+  <div id="qbody"></div>
+  <div id="qfb"></div>
+  <div class="actions" id="qact"></div></div>`;
+ buildBody();buildActions();
+}
+function buildBody(){const q=QS.q,b=document.getElementById('qbody');
+ if(q.t==='mc'){b.innerHTML=`<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}" onclick="pickMC(${i})"><span class="L">${LET[i]}</span><span>${esc(o)}</span></button>`).join('')}</div>`}
+ if(q.t==='multi'){QS.sel=q.it.map(()=>null);b.innerHTML=q.it.map((it,r)=>`<div class="mrow" id="mr${r}"><span class="w">${esc(it[0])}</span><span class="ch">${q.opts.map((o,c)=>`<button class="pill" data-r="${r}" data-c="${c}" onclick="pickMulti(${r},${c})">${o}</button>`).join('')}</span></div>`).join('')}
+ if(q.t==='match'){QS.sel=q.l.map(()=>-1);b.innerHTML=`<div class="mright">${q.r.map((r,i)=>`<b>${LET[i]}</b> ${esc(r)}`).join(' &nbsp;·&nbsp; ')}</div>`+q.l.map((l,r)=>`<div class="mrow" id="mr${r}"><span class="w">${r+1}. ${esc(l)}</span><select id="ms${r}" onchange="QS.sel[${r}]=+this.value"><option value="-1">— обери —</option>${q.r.map((x,i)=>`<option value="${i}">${LET[i]} — ${esc(x)}</option>`).join('')}</select></div>`).join('')}
+ if(q.t==='find'){QS.sel=new Set();let k=0;b.innerHTML=`<div class="sent">${esc(q.s).replace(/\{([^}]+)\}/g,(m,w)=>`<button class="tok" data-k="${k}" onclick="pickTok(${k++})">${w}</button>`)}</div><p class="small">Клацни на виділений фрагмент${q.a.length>1?'и (їх '+q.a.length+')':''}, а потім натисни «Перевірити».</p>`}
+ if(q.t==='edit'){b.innerHTML=`<div class="wrongbox">❌ ${esc(q.w)}</div><input class="inp" id="einp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Напиши правильний варіант…" onkeydown="if(event.key==='Enter')check()">`}
+}
+function buildActions(){const a=document.getElementById('qact');const q=QS.q;
+ if(QS.done){const last=QS.battle?QS.idx+1>=QS.battle.list.length:false;
+  a.innerHTML=QS.battle?`<button class="btn" onclick="battleNext()">${last?'Завершити репетицію':'Наступне завдання →'}</button>`:`<button class="btn" onclick="go('#st/${QS.s.id}/${QS.sec}/${QS.idx+1}')">Далі →</button><button class="btn ghost" onclick="render()">↻ Ще раз</button>`;return}
+ a.innerHTML=(q.t!=='mc'?`<button class="btn" onclick="check()">Перевірити ✓</button>`:'')+`<button class="btn hint" onclick="showHint()" ${QS.hint?'disabled':''}>💡 Підказка</button>`+(QS.battle?'':`<button class="btn ghost" onclick="go('#st/${QS.s.id}/${QS.sec}/${QS.idx+1}')">Пропустити</button>`);
+}
+function fb(kind,title,text,extra){const f=document.getElementById('qfb');f.innerHTML=`<div class="fb ${kind}">${owl(54)}<div><b class="h">${title}</b>${text}${extra||''}</div></div>`;
+ setTimeout(()=>{const a=document.getElementById('qact');if(a&&a.getBoundingClientRect().bottom>innerHeight)a.scrollIntoView({behavior:'smooth',block:'end'})},60)}
+function showHint(){if(QS.done)return;QS.hint=true;fb('hintfb','💡 Підказка наставниці:',esc(QS.q.h));buildActions()}
+function pickMC(i){if(QS.done)return;QS.sel=i;check()}
+function pickMulti(r,c){if(QS.done)return;const row=document.getElementById('mr'+r);if(row.classList.contains('ok'))return;QS.sel[r]=c;row.classList.remove('no');row.querySelectorAll('.pill').forEach(p=>p.classList.toggle('sel',+p.dataset.c===c))}
+function pickTok(k){if(QS.done)return;const t=document.querySelector(`.tok[data-k="${k}"]`);if(QS.sel.has(k)){QS.sel.delete(k);t.classList.remove('sel')}else{QS.sel.add(k);t.classList.add('sel')}t.classList.remove('no')}
+function norm(s,kp){s=String(s).toLowerCase().replace(/[’‘`ʼ']/g,"'").replace(/[–—]/g,'-').replace(/\s*-\s*/g,'-').replace(/ё/g,'е');
+ if(kp){s=s.replace(/[.!?…«»"“”]/g,'').replace(/\s*,\s*/g,', ')}else{s=s.replace(/[.,!?;:…«»"“”()]/g,' ')}
+ return s.replace(/\s+/g,' ').trim()}
+function check(){if(QS.done)return;const q=QS.q;let ok=false;
+ if(q.t==='mc'){ok=QS.sel===q.a;if(!ok){document.querySelector(`.opt[data-i="${QS.sel}"]`).classList.add('no')}}
+ if(q.t==='multi'){if(QS.sel.some(v=>v===null)){fb('hintfb','Зачекай!','Обери відповідь у кожному рядку.');return}
+  ok=true;q.it.forEach((it,r)=>{const row=document.getElementById('mr'+r);if(QS.sel[r]===it[1]){row.classList.add('ok');row.classList.remove('no')}else{ok=false;row.classList.add('no')}})}
+ if(q.t==='match'){if(QS.sel.some(v=>v<0)){fb('hintfb','Зачекай!','Обери відповідь для кожного рядка.');return}
+  ok=true;q.a.forEach((a,r)=>{const row=document.getElementById('mr'+r);if(QS.sel[r]===a){row.classList.add('ok');row.classList.remove('no')}else{ok=false;row.classList.add('no')}})}
+ if(q.t==='find'){if(!QS.sel.size){fb('hintfb','Зачекай!','Спершу клацни на фрагмент, у якому бачиш помилку.');return}
+  const want=new Set(q.a);ok=QS.sel.size===want.size&&[...QS.sel].every(k=>want.has(k));
+  if(!ok)[...QS.sel].forEach(k=>{if(!want.has(k)){const t=document.querySelector(`.tok[data-k="${k}"]`);t.classList.add('no');t.classList.remove('sel')}})}
+ if(q.t==='edit'){const v=document.getElementById('einp').value;if(!v.trim()){fb('hintfb','Зачекай!','Напиши відредагований варіант.');return}
+  ok=q.a.some(x=>norm(x,q.kp)===norm(v,q.kp));document.getElementById('einp').classList.toggle('no',!ok)}
+ QS.tries++;
+ if(ok)return finish(QS.tries===1&&!QS.hint?2:1);
+ if(QS.tries===1){QS.hint=true;fb('hintfb','Майже! Спробуй ще раз 🙂',esc(q.h));buildActions();if(QS.battle)battleHit(false,true);return}
+ finish(0);
+}
+function reveal(){const q=QS.q;
+ if(q.t==='mc'){document.querySelectorAll('.opt').forEach(o=>o.disabled=true);document.querySelector(`.opt[data-i="${q.a}"]`).classList.add('ok')}
+ if(q.t==='multi'){q.it.forEach((it,r)=>{const row=document.getElementById('mr'+r);row.querySelectorAll('.pill').forEach(p=>{p.disabled=true;p.classList.toggle('sel',+p.dataset.c===it[1])});if(!row.classList.contains('ok')){row.classList.remove('no');row.classList.add('no')}})}
+ if(q.t==='match'){q.a.forEach((a,r)=>{const se=document.getElementById('ms'+r);se.value=a;se.disabled=true})}
+ if(q.t==='find'){document.querySelectorAll('.tok').forEach(t=>{t.disabled=true;const k=+t.dataset.k;t.classList.remove('sel');if(q.a.includes(k))t.classList.add(QS.sel.has(k)?'ok':'miss')})}
+ if(q.t==='edit'){const i=document.getElementById('einp');i.disabled=true}
+}
+function finish(st){QS.done=true;reveal();const q=QS.q;
+ const prev=S.ans[QS.id];let gain=0;const val=[0,5,10][st];
+ if(!QS.battle){const pv=prev===undefined?0:[0,5,10][prev];gain=Math.max(0,val-pv);if(prev===undefined||st>prev)S.ans[QS.id]=st}
+ else{gain=val}
+ if(st===2){S.streak=(S.streak||0)+1}else S.streak=0;
+ save();addPearls(gain);
+ const rw=gain?` <span class="reward">+${gain} <i class="pearl"></i></span>`:'';
+ const ans=q.t==='edit'?`<br><b>Правильно:</b> ${esc(q.a[0])}`:'';
+ if(st===2)fb('ok','🎉 Чудово! Бездоганно!'+rw,'<br>'+esc(q.e));
+ else if(st===1)fb('ok','✅ Правильно!'+rw,'<br>'+esc(q.e));
+ else fb('bad','Не цього разу. Ось правильна відповідь:',ans+'<br>'+esc(q.e));
+ if(st>0)grant('first');if(S.streak>=5)grant('streak5');if(S.streak>=10)grant('streak10');
+ checkAch();buildActions();
+ if(QS.battle)battleHit(st>0);
+ if(!QS.battle){document.querySelectorAll('.dot.cur').forEach(d=>{d.classList.remove('s0','s1','s2');d.classList.add('s'+S.ans[QS.id])})}
+}
+function renderSectionDone(s,sec,box){const n=s[sec].length;let g=0,p=0;s[sec].forEach((_,i)=>{const v=S.ans[qid(s.id,sec,i)];if(v===2)p++;if(v>=1)g++});
+ const order=['practice','test','find','edit'];const ni=order.indexOf(sec)+1;
+ box.innerHTML=`<div class="qcard done" style="--c:${s.c}"><div class="big">${g===n?'🏆':'⛵'}</div><h2>Розділ завершено!</h2><p>Правильних відповідей: <b>${g} з ${n}</b> (бездоганно: ${p}).</p>
+ <div class="owlrow" style="display:flex;gap:10px;justify-content:center;align-items:center">${owl(60)}<div class="bubble">${g===n?'Бездоганно. Розділ можна вважати засвоєним.':'Непогано. Завдання з помилками можна пройти повторно — натисніть на кружечок із номером.'}</div></div>
+ <div class="actions" style="justify-content:center">${ni<order.length?`<button class="btn" onclick="go('#st/${s.id}/${order[ni]}')">Далі: ${SECTIONS.find(x=>x[0]===order[ni])[2]} →</button>`:`<button class="btn" onclick="go('#home')">До мапи 🗺️</button>`}<button class="btn ghost" onclick="go('#st/${s.id}/${sec}/0')">↻ З початку</button></div></div>`;
+ if(stationDone(s.id)&&s.id!=='gen'){toast('🔑','Ключ доступу отримано',s.place+': дослідження завершено')}
+}
+
+/* ---------- НАГОРОДИ ---------- */
+function renderAwards(){const r=rankOf(S.pearls);
+ app.innerHTML=`<button class="back" onclick="go('#home')">← Мапа</button>
+ <div class="panel"><h2>⚓ Статуси</h2><div class="ranks">${RANKS.map(x=>`<div class="rk ${x[1]===r[1]?'on':''}"><span style="font-size:1.6em">${x[2]}</span><b>${x[1]}</b><span class="small" style="margin-left:auto">від ${x[0]} <i class="pearl"></i></span></div>`).join('')}</div></div>
+ <div class="panel"><h2>🏅 Нагороди (${S.ach.length}/${ACH.length})</h2><div class="awgrid">${ACH.map(a=>`<div class="aw ${S.ach.includes(a[0])?'on':''}"><div class="e">${a[1]}</div><b>${a[2]}</b><span class="small">${a[3]}</span></div>`).join('')}</div></div>
+ <div class="panel"><h2>📈 Прогрес островів</h2>${STATIONS.map(s=>{const a=stationAnswered(s.id),n=stationQs(s.id),g=stationGood(s.id);return `<div style="margin:10px 0"><b>${s.emoji} ${s.name}</b> <span class="small">— виконано ${a}/${n}, правильно ${g}</span><div class="prog"><i style="width:${a/n*100}%;background:${s.c}"></i></div></div>`}).join('')}
+ ${S.best?`<p>Найкращий результат генеральної репетиції: <b>${S.best}%</b></p>`:''}</div>`;
+}
+
+/* ---------- ФІНАЛЬНА БИТВА ---------- */
+let BT=null;
+function renderBattle(){
+ if(BT&&BT.over)BT=null;
+ if(!BT){app.innerHTML=`<button class="back" onclick="go('#home')">← Мапа</button>
+  <div class="stbanner">${SCENES.gen('w')}<div class="ttl"><h1>⚡ Генеральна репетиція НМТ</h1><p>15 випадкових тестових завдань з усіх островів</p></div></div>
+  <div class="panel" style="margin-top:14px">
+   <div class="chaos">${chaosSVG()}<div><b style="font-size:1.2em">Ентропія — мовний шум</b><br>Кальки, суржик, орфографічні збої. Кожна правильна відповідь зменшує її рівень.</div></div>
+   ${allKeys()?'<p>✨ Маяк запалено: усі чотири острови досліджено. Ви готові до репетиції.</p>':'<p>🔒 Маяк ще не запалено (ключів: '+['prep','conj','part','interj'].filter(stationDone).length+'/4). Репетицію можна почати й зараз, але результат буде точнішим після проходження островів.</p>'}
+   <p>Кожна правильна відповідь знижує рівень шуму. Результат <b>від 60 %</b> — і ви отримаєте <b>сертифікат експерта</b>.</p>
+   <label for="nm"><b>Ім'я та прізвище для сертифіката:</b></label><br>
+   <input class="inp" id="nm" style="max-width:420px;margin:6px 0 12px" value="${esc(S.name||'')}" placeholder="Ім'я та прізвище">
+   <div class="actions"><button class="btn" style="--c:#7c3aed" onclick="startBattle()">Розпочати репетицію</button></div>
+  </div>`;return}
+ drawBattle();
+}
+function startBattle(){S.name=document.getElementById('nm').value.trim();save();
+ let pool=[];STATIONS.forEach(s=>s.test.forEach((q,i)=>pool.push({q,id:'b.'+s.id+'.'+i})));
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ BT={list:pool.slice(0,15),idx:0,hp:15,score:0,over:false};drawBattle()}
+function drawBattle(){app.innerHTML=`<div class="chaos" id="chaosbox"><span id="chs">${chaosSVG()}</span><div class="hp"><b>Рівень мовного шуму</b>: <span id="hpn">${BT.hp}</span>/15<div class="bar"><i id="hpb" style="width:${BT.hp/15*100}%"></i></div><span class="small" style="color:#ddd6fe">Влучань: <span id="scn">${BT.score}</span></span></div></div><div id="sec"></div>`;
+ renderQuiz({id:'b',c:'#7c3aed'},'battle',BT.idx,document.getElementById('sec'),BT)}
+function battleHit(ok,soft){if(soft)return;if(ok){BT.score++;BT.hp--;const c=document.getElementById('chs');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')}
+ document.getElementById('hpn').textContent=BT.hp;document.getElementById('hpb').style.width=BT.hp/15*100+'%';document.getElementById('scn').textContent=BT.score}
+function battleNext(){BT.idx++;if(BT.idx>=BT.list.length)return battleEnd();drawBattle();window.scrollTo(0,0)}
+function battleEnd(){BT.over=true;const pct=Math.round(BT.score/BT.list.length*100);S.best=Math.max(S.best||0,pct);save();const win=pct>=60;
+ if(win){grant('chaos');addPearls(50);confetti();setTimeout(confetti,700)}
+ const r=rankOf(S.pearls);const d=new Date().toLocaleDateString('uk-UA');
+ app.innerHTML=`<button class="back" onclick="go('#home')">← Мапа</button>
+ ${win?`<div class="diploma"><div style="font-size:48px">🏆</div><h2>СЕРТИФІКАТ ЕКСПЕРТА</h2><p>Засвідчується, що</p><div class="nm">${esc(S.name||'Учасник експедиції')}</div>
+ <p>успішно завершив(-ла) дослідницьку експедицію «Архіпелаг Службових Слів» (прийменник, сполучник, частка, вигук) і склав(-ла) генеральну репетицію у форматі НМТ з результатом <b>${pct}%</b>.</p>
+ <p>Статус: <b>${r[2]} ${r[1]}</b> · Перлин: <b>${S.pearls}</b></p><p class="small">${d} · Граматика, наставниця експедиції</p></div>`
+ :`<div class="panel done"><div class="big">📉</div><h2>Поки що замало для сертифіката</h2><p>Результат: <b>${pct}%</b> (${BT.score} з ${BT.list.length}). Потрібно щонайменше 60 %.</p><div style="display:flex;gap:10px;justify-content:center;align-items:center">${owl(60)}<div class="bubble">Перегляньте пояснення до помилок і теорію відповідних островів — і спробуйте ще раз. Завдання щоразу добираються нові.</div></div></div>`}
+ ${win?'<p class="small noprint" style="text-align:center">Якщо друк не відкривається, зробіть знімок екрана сертифіката.</p>':''}<div class="actions noprint" style="justify-content:center">${win?'<button class="btn ghost" onclick="try{window.print()}catch(e){}">🖨️ Надрукувати сертифікат</button>':''}<button class="btn" style="--c:#7c3aed" onclick="BT=null;go(\'#battle\')">↻ Нова репетиція</button><button class="btn ghost" onclick="go('#home')">До мапи</button></div>`;
+ window.scrollTo(0,0)}
+
+render();checkAch();
+</script>
+</body>
+</html>
